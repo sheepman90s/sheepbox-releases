@@ -2,6 +2,7 @@ import {safeUrl} from './core.mjs';
 import {publisherEmbedUrl} from './publishers.mjs';
 import {loadAdvertising,PublisherAds} from './ads.mjs';
 import {openDash,retireDash} from './dash.mjs';
+import {checkUnmutedAutoplay} from './autoplay.mjs';
 let hlsLibrary;
 async function loadHls(){
   if(globalThis.Hls)return globalThis.Hls;
@@ -14,15 +15,17 @@ export class WebPlayer {
   }
   stop(){
     this.generation++;
+    this.autoplayChecking=false;
+    const wasAdBlocking=this.ads?.blocking;
     this.drmController?.abort();this.drmController=null;
     retireDash(this.dash);this.dash=null;
     this.ads?.destroy();this.ads=null;
     this.trackController?.abort();this.trackController=null;
     for(const url of this.trackUrls??[])URL.revokeObjectURL(url);this.trackUrls=[];this.externalTracks=[];
-    if(this.video){this.onProgress(this.video.currentTime,this.video.duration);this.video.pause();this.video.removeAttribute('src');this.video.load();}
+    if(this.video){if(!wasAdBlocking)this.onProgress(this.video.currentTime,this.video.duration);this.video.pause();this.video.removeAttribute('src');this.video.load();}
     this.hls?.destroy();this.hls=null;this.video=null;this.container.replaceChildren();
   }
-  async open(offer,{position=0,captions=false,title='Video'}={}){
+  async open(offer,{position=0,captions=false,title='Video',controls=true}={}){
     this.stop();const generation=this.generation;
     if(offer.kind==='embed'){
       const url=publisherEmbedUrl(offer.url);if(!url)throw Error('Unsupported publisher player.');
@@ -31,32 +34,37 @@ export class WebPlayer {
       this.container.append(frame);this.onStatus('Use the publisher’s player controls.');return;
     }
     if(!safeUrl(offer.url))throw Error('Unsupported video address.');
-    const video=document.createElement('video');this.video=video;this.preferCaptions=captions;video.controls=!offer.adTag;video.playsInline=true;video.preload='metadata';if(['hls','dash'].includes(offer.kind))video.crossOrigin='anonymous';video.setAttribute('aria-label',title);
+    const hasAds=!!(offer.adTag||offer.createAds);
+    const video=document.createElement('video');this.video=video;this.preferCaptions=captions;video.controls=controls&&!hasAds;video.playsInline=true;video.preload='metadata';if(['hls','dash'].includes(offer.kind))video.crossOrigin='anonymous';video.setAttribute('aria-label',title);
     this.container.append(video);
     let failed=false;const failure=()=>{if(!failed&&generation===this.generation){failed=true;this.onStatus('This video could not start. Retry, or open the publisher’s website.','error');}};
     video.addEventListener('error',failure);
     video.addEventListener('waiting',()=>{if(!this.ads?.blocking)this.onStatus('Buffering…');});
-    video.addEventListener('playing',()=>{if(!this.ads?.blocking)this.onStatus(offer.live?'Live now':'Playing');});
+    let started=false;
+    video.addEventListener('playing',()=>{if(!this.ads?.blocking){this.onStatus(offer.live?'Live now':'Playing');if(!started&&generation===this.generation){started=true;Promise.resolve().then(()=>offer.onStarted?.()).catch(()=>{});}}});
     video.addEventListener('pause',()=>{if(!this.ads?.blocking&&!video.ended&&video.readyState)this.onStatus('Paused');});
     video.textTracks.addEventListener('addtrack',()=>{if(generation===this.generation){this.captions(this.preferCaptions);this.onCaptions(this.hasCaptions());}});
     video.addEventListener('loadedmetadata',()=>{
       const offset=Number(offer.offset)||position;
       if(offset>0&&Number.isFinite(video.duration))video.currentTime=Math.min(offset,Math.max(0,video.duration-1));
-      if(!this.ads?.started)this.onStatus(offer.kind==='dash'?'Preparing protected playback…':'Ready — press Play to watch.');
+      if(!this.ads?.started&&controls)this.onStatus(offer.kind==='dash'?'Preparing protected playback…':'Ready — press Play to watch.');
       this.captions(this.preferCaptions);
       this.onCaptions(this.hasCaptions());
     });
     let stamp=0;
     video.addEventListener('timeupdate',()=>{if(!this.ads?.blocking&&Date.now()-stamp>5000){stamp=Date.now();this.onProgress(video.currentTime,video.duration);}});
-    video.addEventListener('ended',()=>{if(this.ads)this.ads.ended();else this.onEnded();});
+    video.addEventListener('ended',()=>{if(this.autoplayChecking)return;if(this.ads)this.ads.ended();else this.onEnded();});
     let startButton;
-    if(offer.adTag){
+    if(hasAds){
       video.disablePictureInPicture=true;video.controlsList?.add('nofullscreen');
       const ima=await loadAdvertising();if(generation!==this.generation)return;
-      this.ads=new PublisherAds(ima,{container:this.container,video,adTag:offer.adTag,onStatus:this.onStatus,onComplete:offer.onAdComplete,onEnded:this.onEnded});
+      const showPlay=()=>{if(generation!==this.generation)return;if(startButton){startButton.hidden=false;startButton.disabled=false;}this.onStatus('Ready — press Play to watch.');};
+      const options={container:this.container,video,adTag:offer.adTag,onStatus:this.onStatus,onComplete:offer.onAdComplete,onEnded:this.onEnded,onPlaybackBlocked:showPlay};
+      this.ads=offer.createAds?offer.createAds(ima,options):new PublisherAds(ima,options);
       const play=document.createElement('button');startButton=play;play.type='button';play.className='button publisher-start';play.textContent='▶ Play';play.setAttribute('aria-label','Play video');play.disabled=offer.kind==='dash';
-      play.addEventListener('click',()=>{if(generation!==this.generation)return;try{this.ads.start();play.remove();}catch{this.onStatus('The publisher player could not start. Retry, or open its website.','error');}});this.container.append(play);
-      video.addEventListener('play',()=>{if(this.ads&&!this.ads.started)video.pause();});
+      play.hidden=!!(offer.autoplay||offer.continuePlayback);
+      play.addEventListener('click',()=>{if(generation!==this.generation)return;try{if(this.ads.started&&!this.ads.blocking)video.play().then(()=>{play.hidden=true;}).catch(showPlay);else{this.ads.start({autoplay:false,continuous:offer.continuePlayback===true});play.hidden=true;}}catch{showPlay();}});this.container.append(play);
+      video.addEventListener('play',()=>{if(this.ads&&!this.ads.started&&!this.autoplayChecking)video.pause();});
     }
     if(offer.tracks?.length){
       const controller=new AbortController();this.trackController=controller;const timer=setTimeout(()=>controller.abort(),15000);
@@ -70,8 +78,22 @@ export class WebPlayer {
     }
     if(offer.kind==='dash'){
       const controller=new AbortController();this.drmController=controller;
-      try{await openDash(video,offer,{signal:controller.signal,onPlayer:player=>{if(generation===this.generation)this.dash=player;else retireDash(player);},onError:failure,onTracks:()=>{if(generation===this.generation){this.captions(this.preferCaptions);this.onCaptions(this.hasCaptions());}}});if(failed)throw Error('The publisher’s protected video could not start. Retry, or open its website.');if(generation===this.generation){if(startButton)startButton.disabled=false;if(video.paused&&!this.ads?.started)this.onStatus('Ready — press Play to watch.');}}
+      try{
+        await openDash(video,offer,{signal:controller.signal,onPlayer:player=>{if(generation===this.generation)this.dash=player;else retireDash(player);},onError:failure,onTracks:()=>{if(generation===this.generation){this.captions(this.preferCaptions);this.onCaptions(this.hasCaptions());}}});
+        if(failed)throw Error('The publisher’s protected video could not start. Retry, or open its website.');
+        if(generation!==this.generation)return;
+        if(startButton)startButton.disabled=false;
+        if(startButton&&(offer.autoplay||offer.continuePlayback)){
+          this.autoplayChecking=true;let allowed;
+          try{allowed=await checkUnmutedAutoplay(video,{signal:controller.signal,isCurrent:()=>generation===this.generation});}finally{this.autoplayChecking=false;}
+          if(generation!==this.generation)return;
+          if(allowed){try{this.ads.start({autoplay:true,continuous:offer.continuePlayback===true});startButton.hidden=true;}catch{startButton.hidden=false;this.onStatus('Ready — press Play to watch.');}}
+          else{startButton.hidden=false;this.onStatus('Ready — press Play to watch.');}
+        }else if(video.paused&&!this.ads?.started)this.onStatus('Ready — press Play to watch.');
+      }
       catch(error){if(generation===this.generation){controller.abort();retireDash(this.dash);this.dash=null;this.onStatus(error.message||'Protected playback is unavailable in this browser. Use the publisher’s website.','error');throw error;}}
+    }else if(offer.kind==='hls'&&offer.nativeHlsPreferred&&video.canPlayType('application/vnd.apple.mpegurl')){
+      video.removeAttribute('crossorigin');video.src=offer.url;
     }else if(offer.kind==='hls'){
       const Hls=await loadHls();if(generation!==this.generation)return;
       if(Hls?.isSupported()){
