@@ -24,18 +24,38 @@ export function referenceStationCatalog(data){
 export function selectReferenceChannel(catalog,id){
  return catalog.channels.find(channel=>channel.id===id)??catalog.channels[0];
 }
-async function request(path,{signal,body}={}){
+async function request(path,{signal,body,onResponse}={}){
  const r=await fetch(API+path,{method:body?'POST':'GET',credentials:'omit',cache:'no-store',headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined,signal:signal?AbortSignal.any([signal,AbortSignal.timeout(45000)]):AbortSignal.timeout(45000)});
- if(!r.ok)throw Error(r.status===451?'This source is unavailable in your region.':r.status===429?'Please wait a minute and retry.':'The program source could not load. Retry or open its website.');return r.json();
+ if(!r.ok)throw Error(r.status===451?'This source is unavailable in your region.':r.status===429?'Please wait a minute and retry.':'The program source could not load. Retry or open its website.');
+ onResponse?.();
+ return r.json();
 }
 export async function renderReferenceRetro(container,{signal,selected='',onSelect=()=>{}}){
- container.innerHTML='<div class="initial-loading"><h1>Retro TV</h1><p>Loading the current programs and sources…</p></div>';
  if(selected==='weather')selected=stations[0].id;
  if(selected==='news')selected=NEWS_CHANNEL;
  let catalog=referenceStationCatalog();
  const direct=stations.some(row=>row.id===selected);
  if(!direct){
-  try{catalog=referenceStationCatalog(await request('/v2/retro',{signal}));}
+  container.innerHTML=`<section class="retro-tuner" aria-labelledby="retro-tuner-title">
+    <div class="retro-tuner-set">
+      <div class="retro-tuner-screen">
+        <img class="retro-tuner-mascot" src="./assets/mascot.png" width="256" height="256" alt="">
+        <div class="retro-tuner-copy">
+          <h1 id="retro-tuner-title">Retro TV</h1>
+          <p role="status">Connecting to the 12-hour guide…</p>
+          <div class="retro-tuner-progress" role="progressbar" aria-label="Loading Retro TV"></div>
+          <a class="retro-tuner-home" href="#home">← Home</a>
+        </div>
+      </div>
+      <div class="retro-tuner-controls" aria-hidden="true"><span></span><span></span></div>
+    </div>
+  </section>`;
+  const loadingMessage=container.querySelector('.retro-tuner [role="status"]');
+  try{
+   catalog=referenceStationCatalog(await request('/v2/retro',{signal,onResponse:()=>{
+    if(!signal.aborted)loadingMessage.textContent='Loading channel listings…';
+   }}));
+  }
   catch{if(signal.aborted)return;}
  }
  if(signal.aborted)return;
