@@ -1,6 +1,6 @@
 {
   "version": "2.0.0-RC7",
-  "revision": "d9026c1bbc10",
+  "revision": "46c4301e5be7",
   "catalogGeneratedAt": "2026-11-28T17:05:55.880Z",
   "titles": 78551,
   "live": 1687,
@@ -1181,7 +1181,7 @@
     },
     {
       "path": "retro.css",
-      "sha256": "162e3e31bf2165370af4de5779410cd06e67147fb37a7278a04e747b90edba2a"
+      "sha256": "ae334437eed7a43bc003f6006ac27140d68d53160b8e268a0bf05ee768593d76"
     },
     {
       "path": "src/ads.mjs",
@@ -1194,6 +1194,10 @@
     {
       "path": "src/app.mjs",
       "sha256": "5e9a3826ca07d7315fc42238c3ac301d971e9891b736005621eba6cd2b86e901"
+    },
+    {
+      "path": "src/autoplay.mjs",
+      "sha256": "33bff82f1f9bac4fcf29a41994cea940aaaa11f70e1e8658e4ac65f151486a2d"
     },
     {
       "path": "src/channel-requests.mjs",
@@ -1228,6 +1232,14 @@
       "sha256": "69aa9950bee44fd8fc9a8589b6f3a6079d17a8f8681d2934ca3e1aeca311fe54"
     },
     {
+      "path": "src/knight-rider-queue.mjs",
+      "sha256": "9e399c45469f5964e84cb3cb96f6d6b045a75bf0d571a08c3d8a3b9fb064ebc5"
+    },
+    {
+      "path": "src/knight-rider.mjs",
+      "sha256": "0d34410bc8cb02094f22083e7dbff6c1873d8ad02e2ffc65018c50d2b9b8c598"
+    },
+    {
       "path": "src/maintenance.mjs",
       "sha256": "9836c786e7360bbc622e405340bb234ba9dacea45514e805dbe15d3e78d851fc"
     },
@@ -1237,7 +1249,7 @@
     },
     {
       "path": "src/player.mjs",
-      "sha256": "3527d621aa90fe945305f48d7b476e8cbfb8d7af5a4a527dbd2a1d8444c6316f"
+      "sha256": "4b77a1fba62aa219a28a9fd3141afd40c822693b77993d532afa83e1a463bf64"
     },
     {
       "path": "src/plex.mjs",
@@ -1268,16 +1280,40 @@
       "sha256": "d6161c84a7e87d7d43d4aa74d113e622f7541ac669d04c11371c1ed6119b741d"
     },
     {
+      "path": "src/retro-news.mjs",
+      "sha256": "45a9af30402b63a77e9aa40e1821325446bba863a1f2a50f705d5653949d5ab5"
+    },
+    {
       "path": "src/retro-playback.mjs",
       "sha256": "22a91efb70aa1e3c861a907275f7858400a9aad72a2feba8b697a82a149c869c"
     },
     {
+      "path": "src/retro-reference-core.mjs",
+      "sha256": "465c3a46289322bf985b1412b4b9962c0194c58e578f84f83e847068b8406f54"
+    },
+    {
+      "path": "src/retro-reference.mjs",
+      "sha256": "1aa0b78b3ec0f069ba4cf544cd603facf5a65c6d62604c8cabd25bef87a118a6"
+    },
+    {
+      "path": "src/retro-weather-music.mjs",
+      "sha256": "d77944a33ce4334b98a3bf78ad66e6e82b64f14279b9ecee5cfe72779abc325a"
+    },
+    {
+      "path": "src/retro-weather.mjs",
+      "sha256": "bbce5f26f51c187a91a84bd803ab4a26eab8fa5647b408a79a6abe49e06817c2"
+    },
+    {
       "path": "src/retro.mjs",
-      "sha256": "3d1bc9c2c8177c75d509a1d6d1d99e0c712b89eafa14011fcab6a075e402c109"
+      "sha256": "7e86898f753b1416013134951e2396be774ca1a45408fd08cd9f31b58dedec31"
     },
     {
       "path": "src/revry.mjs",
       "sha256": "a4cdb8c2582f387c72501ab3956bb3edbe11f3b560b9ab90802d71567588cf9c"
+    },
+    {
+      "path": "src/roku-ads.mjs",
+      "sha256": "e6c94c2f0e47ad2d9f6f24b760b5d05132220c510d388aa2d265f0dd23f143d2"
     },
     {
       "path": "src/roku-catalog.mjs",
@@ -1290,6 +1326,10 @@
     {
       "path": "src/roku-live.mjs",
       "sha256": "052bab05bf590c7fcce1af19d66dfdbfd8eba1cdc02a0da57b7534c3f75ce06c"
+    },
+    {
+      "path": "src/roku-music.mjs",
+      "sha256": "124c06de092735af18f0d41d2a43725e7ab2325d0945e5f149870e3315e87ce7"
     },
     {
       "path": "src/roku-series.mjs",
@@ -1337,7 +1377,7 @@
     },
     {
       "path": "src/xumo.mjs",
-      "sha256": "03d82a92410a3c2f862313456b251b0191070fb49f67b1069322b34f4095b7fe"
+      "sha256": "11f83bd123319c2ccba2c93522d4e556e4d048ce6bfb498f3a6aedaf3f610de5"
     },
     {
       "path": "src/yupp.mjs",
@@ -1349,7 +1389,7 @@
     },
     {
       "path": "sw.js",
-      "sha256": "723034d0147044a75baf3b3736c278b476a8234defc4cdc7529a2b342ebb13db"
+      "sha256": "9d50fad5b79192d330009284d3188e9cdef3feef08c5225cada0944379e85bef"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
