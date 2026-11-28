@@ -1,6 +1,6 @@
 {
   "version": "2.0.0-RC7",
-  "revision": "46c4301e5be7",
+  "revision": "170f1a250914",
   "catalogGeneratedAt": "2026-11-28T17:05:55.880Z",
   "titles": 78551,
   "live": 1687,
@@ -1293,7 +1293,7 @@
     },
     {
       "path": "src/retro-reference.mjs",
-      "sha256": "1aa0b78b3ec0f069ba4cf544cd603facf5a65c6d62604c8cabd25bef87a118a6"
+      "sha256": "6d3a7d0bbdc54f6aecb3c1dc3dbd3e32afd51a41e277219b6aa61c799a7830be"
     },
     {
       "path": "src/retro-weather-music.mjs",
@@ -1389,7 +1389,7 @@
     },
     {
       "path": "sw.js",
-      "sha256": "9d50fad5b79192d330009284d3188e9cdef3feef08c5225cada0944379e85bef"
+      "sha256": "be1141f5f01ef642cf7fb8d168fa49202f2157e1cb8173005cdda43eaf395e4e"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
