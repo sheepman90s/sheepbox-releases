@@ -24,11 +24,11 @@ SheepBox brings free streaming services together in an Android TV and Google TV 
 
 Requires Android 6.0 or later. Install updates over the existing app to retain settings, favorites and history.
 
-## Test release: Android 2.1.0-RC5
+## Android 2.1.0-RC6 test release
 
-[Download RC5/build 220](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0-RC5/sheepbox-tv-vod-2.1.0-RC5-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0-RC5/sheepbox-tv-vod-2.1.0-RC5-release.apk.sha256) / [What is new and testing limits](RELEASE_2_1_0_RC5.md).
+[Download RC6 (build 221)](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0-RC6/sheepbox-tv-vod-2.1.0-RC6-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0-RC6/sheepbox-tv-vod-2.1.0-RC6-release.apk.sha256) / [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.1.0-RC6).
 
-RC5 adds a Retro TV loading screen with Retry/Home on failure, extends available guides and the Knight Rider episode queue to 12 hours, and replaces house bumpers with the animated SheepBox mascot and donation card. Android keeps all 16 existing Pluto music feeds. Both Turbo Pursuit 45 and Knight Rider 180 remain. Install over the existing app to retain personal data; enable **Include test versions** for in-app RC updates. Stable 2.0.0 remains the recommended stable download. The published Web RC7 is unchanged by this Android release.
+RC6 opens Home before loading the live catalog, improves the Retro TV guide and fullscreen controls, and adds Search & add to My SheepBox. Forecast FM on channel 1 now shows local weather with a shuffled jazz mix. Install over the existing app to retain personal data. Enable **Include test versions** for in-app RC updates.
 
 [Previous RC4](RELEASE_2_1_0_RC4.md) remains available.
 
@@ -39,7 +39,7 @@ RC5 adds a Retro TV loading screen with Retry/Home on failure, extends available
 3. Open the APK and follow Android's installation prompts.
 4. Start SheepBox. On Demand catalogues load when first opened and use saved metadata caches on later visits.
 
-For updates, open **Settings > App updates > Check now > Update now**. Stable 2.0.0 is offered without enabling test versions; enable that setting to receive RC5 and future prereleases. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
+For updates, open **Settings > App updates > Check now > Update now**. Turn on **Include test versions** to receive RC6 and future test releases. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
 
 Signing certificate SHA-256: `a8ee97fd44e560a1b2921ce87e73a9e76b22a336de1bfc0f5723d846b693acff`
 
