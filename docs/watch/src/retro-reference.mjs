@@ -21,6 +21,9 @@ export function referenceStationCatalog(data){
  const channels=(data?.channels??[]).filter(row=>!stations.some(station=>station.id===row.id||station.number===row.number));
  return useSheepBoxNews({...data,channels:[...channels,...independent].sort((a,b)=>a.number-b.number)});
 }
+export function selectReferenceChannel(catalog,id){
+ return catalog.channels.find(channel=>channel.id===id)??catalog.channels[0];
+}
 async function request(path,{signal,body}={}){
  const r=await fetch(API+path,{method:body?'POST':'GET',credentials:'omit',cache:'no-store',headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined,signal:signal?AbortSignal.any([signal,AbortSignal.timeout(45000)]):AbortSignal.timeout(45000)});
  if(!r.ok)throw Error(r.status===451?'This source is unavailable in your region.':r.status===429?'Please wait a minute and retry.':'The program source could not load. Retry or open its website.');return r.json();
@@ -38,7 +41,7 @@ export async function renderReferenceRetro(container,{signal,selected='',onSelec
  if(signal.aborted)return;
  const music=rokuMusicChannel;
  const liveSource=c=>music(c)?{label:'Roku · '+music(c).title,url:'https://app.roku.com/watch/'+music(c).sourceId}:c.source;
- let channel=catalog.channels.find(c=>c.id===selected)??catalog.channels.find(c=>c.kind==='ia'&&c.category==='Kids & cartoons')??catalog.channels[0],player,playback,loading,current,knight,generation=0,query='',category='',digits='',digitTimer,refreshing=false,plutoGuideError='',musicGuideError='',knightError='',fallbackKey='',knightStarted=false;
+ let channel=selectReferenceChannel(catalog,selected),player,playback,loading,current,knight,generation=0,query='',category='',digits='',digitTimer,refreshing=false,plutoGuideError='',musicGuideError='',knightError='',fallbackKey='',knightStarted=false;
  let weatherDisplay,weatherOverride=savedWeatherArea(),newsPrograms=[];
  const clock=ms=>new Date(ms).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),get=id=>container.querySelector('#retro-'+id);
  const status=text=>{if(!signal.aborted)get('status').textContent=text;};
@@ -159,7 +162,7 @@ export async function renderReferenceRetro(container,{signal,selected='',onSelec
    if(signal.aborted)return;
    const {id,kind}=channel,pluto=new Map(catalog.channels.filter(c=>c.kind==='pluto').map(c=>[c.id,c.programs]));
    for(const c of fresh.channels)if(c.kind==='pluto')c.programs=pluto.get(c.id)??[];
-   catalog=fresh;channel=catalog.channels.find(c=>c.id===id)??catalog.channels[0];
+   catalog=fresh;channel=selectReferenceChannel(catalog,id);
    const choices=['',...new Set(catalog.channels.map(c=>c.category))],select=get('category');
    if(choices.join('\0')!==[...select.options].map(o=>o.value).join('\0')){
     select.replaceChildren(...choices.map(value=>new Option(value||'All channels',value)));
