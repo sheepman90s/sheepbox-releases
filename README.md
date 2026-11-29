@@ -24,11 +24,11 @@ SheepBox brings free streaming services together in an Android TV and Google TV 
 
 Requires Android 6.0 or later. Install updates over the existing app to retain settings, favorites and history.
 
-## Android 2.1.0-RC7 test release
+## Android 2.1.0-RC8 test release
 
-[Download RC7 (build 222)](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0-RC7/sheepbox-tv-vod-2.1.0-RC7-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0-RC7/sheepbox-tv-vod-2.1.0-RC7-release.apk.sha256) / [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.1.0-RC7).
+[Download RC8 (build 223)](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0-RC8/sheepbox-tv-vod-2.1.0-RC8-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0-RC8/sheepbox-tv-vod-2.1.0-RC8-release.apk.sha256) / [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.1.0-RC8).
 
-RC7 improves Retro TV guide scrolling, adds the remote Menu shortcut, makes the startup update check visible, and adds live BBC News on channel 2. The Android loading screens use a compact panel that keeps the artwork visible. Install over the existing app to retain personal data. Enable **Include test versions** for in-app RC updates.
+RC8 adds Personal Channels for supported Internet Archive titles in My SheepBox. It also starts fresh Retro TV visits on channel 1, gives the toolbar buttons more room, places Add beside search results, and improves restore-code lookup. Install over the existing app to retain personal data. Enable **Include test versions** for in-app RC updates.
 
 [Previous RC4](RELEASE_2_1_0_RC4.md) remains available.
 
@@ -39,7 +39,7 @@ RC7 improves Retro TV guide scrolling, adds the remote Menu shortcut, makes the 
 3. Open the APK and follow Android's installation prompts.
 4. Start SheepBox. On Demand catalogues load when first opened and use saved metadata caches on later visits.
 
-For updates, open **Settings > App updates > Check now > Update now**. Turn on **Include test versions** to receive RC7 and future test releases. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
+For updates, open **Settings > App updates > Check now > Update now**. Turn on **Include test versions** to receive RC8 and future test releases. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
 
 Signing certificate SHA-256: `a8ee97fd44e560a1b2921ce87e73a9e76b22a336de1bfc0f5723d846b693acff`
 
