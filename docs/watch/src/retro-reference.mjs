@@ -2,7 +2,6 @@ import {escapeHtml as e} from './core.mjs';
 import {WebPlayer} from './player.mjs';
 import {retroPlayback} from './retro-playback.mjs';
 import {referenceGuide,referenceSlot,referenceMediaUrl} from './retro-reference-core.mjs';
-import {loadKnightRider} from './knight-rider.mjs';
 import {showChannelRequest} from './channel-requests.mjs';
 import {rokuMusicChannel,rokuMusicOffer} from './roku-music.mjs';
 import {loadLocalWeather,mountWeatherDisplay,unavailableWeather,savedWeatherArea,showWeatherLocation,clearWeatherCache} from './retro-weather.mjs';
@@ -12,17 +11,22 @@ const API='https://sheepbox-roku-guest-preview.aj-2e2.workers.dev';
 const stations=[
  {id:'ref-ia-retro-weather',number:1,name:'Forecast FM',category:'Weather',kind:'weather',source:{label:'National Weather Service',url:'https://www.weather.gov/'}},
  {id:NEWS_CHANNEL,number:2,name:'The News Reel',category:'News',kind:'news'},
- {id:'knight-rider',number:180,name:'Knight Rider',category:'Bonus · full episodes',kind:'roku',source:{label:'The Roku Channel',url:'https://app.roku.com/details/9337fca0badc5241b139cd287739fb13'}},
 ];
 export function referenceStationCatalog(data){
  if(data&&(data.schema!==2||!Array.isArray(data.channels)||!data.channels.length))throw Error('The channel guide is unavailable.');
  const incoming=new Map((data?.channels??[]).map(row=>[row.id,row]));
  const independent=stations.map(station=>({...incoming.get(station.id),...station,programs:[]}));
- const channels=(data?.channels??[]).filter(row=>!stations.some(station=>station.id===row.id||station.number===row.number));
+ const channels=(data?.channels??[]).filter(row=>row.number!==180&&!stations.some(station=>station.id===row.id||station.number===row.number));
  return useSheepBoxNews({...data,channels:[...channels,...independent].sort((a,b)=>a.number-b.number)});
 }
 export function selectReferenceChannel(catalog,id){
  return catalog.channels.find(channel=>channel.id===id)??catalog.channels[0];
+}
+export function matchesRetroGuideSearch(channel,query,programs){
+ const term=query.trim().toLowerCase();
+ if(!term)return true;
+ if(/^\d+$/.test(term))return Number(term)===channel.number;
+ return [channel.name,channel.category,...programs.map(p=>p.title)].some(label=>label?.toLowerCase().includes(term));
 }
 async function request(path,{signal,body,onResponse}={}){
  const r=await fetch(API+path,{method:body?'POST':'GET',credentials:'omit',cache:'no-store',headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined,signal:signal?AbortSignal.any([signal,AbortSignal.timeout(45000)]):AbortSignal.timeout(45000)});
@@ -61,27 +65,29 @@ export async function renderReferenceRetro(container,{signal,selected='',onSelec
  if(signal.aborted)return;
  const music=rokuMusicChannel;
  const liveSource=c=>music(c)?{label:'Roku · '+music(c).title,url:'https://app.roku.com/watch/'+music(c).sourceId}:c.source;
- let channel=selectReferenceChannel(catalog,selected),player,playback,loading,current,knight,generation=0,query='',category='',digits='',digitTimer,refreshing=false,plutoGuideError='',musicGuideError='',knightError='',fallbackKey='',knightStarted=false;
+ let channel=selectReferenceChannel(catalog,selected),player,playback,loading,current,generation=0,query='',category='',digits='',digitTimer,refreshing=false,plutoGuideError='',musicGuideError='',fallbackKey='';
  let weatherDisplay,weatherOverride=savedWeatherArea(),newsPrograms=[];
  const clock=ms=>new Date(ms).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),get=id=>container.querySelector('#retro-'+id);
  const status=text=>{if(!signal.aborted)get('status').textContent=text;};
- container.innerHTML=`<section class="retro-tv"><header class="retro-header"><div><span class="eyebrow">SHEEPBOX CHANNELS</span><h1>Retro TV</h1><p>One more channel before bed.</p></div><button class="button ghost" data-retro="request">Request a channel</button><a class="button ghost" href="#home">Home</a><time id="retro-clock"></time></header><div class="retro-top"><div><div id="retro-video" class="player-surface retro-video" tabindex="0" aria-label="Retro TV player. Up and Down change channel."></div><div class="retro-controls"><button class="button secondary" data-retro="previous">‹ Channel</button><button class="button secondary" data-retro="next">Channel ›</button><button class="button" data-retro="live">Tune to now</button><button class="button ghost" data-retro="full">Full screen</button></div></div><div class="retro-info"><span class="eyebrow" id="retro-channel"></span><h2 id="retro-title"></h2><p id="retro-time"></p><p id="retro-description"></p><p id="retro-status" role="status" aria-live="polite"></p><div class="button-row"><button class="button" id="retro-play" data-retro="play" hidden>Play video</button><button class="button secondary" data-retro="retry">Retry video</button><a id="retro-source" class="button ghost" target="_blank" rel="noopener noreferrer">Source & credits ↗</a><a id="retro-stream" class="button ghost" target="_blank" rel="noopener noreferrer">Stream source ↗</a></div><p id="retro-provenance" class="retro-note"></p><p class="retro-note">Independent SheepBox channel names. Programming follows the <a href="${API}/v2/retro" target="_blank" rel="noopener noreferrer">SheepBox Retro TV feed</a>. Original media links are provided. Matching music channels use official Roku feeds. Source availability can change.</p><p id="retro-coverage" class="retro-note"></p></div></div><div class="retro-filters"><label>Find a channel or show <input id="retro-search" type="search" placeholder="Channel, show or number"></label><label>Browse <select id="retro-category"><option value="">All channels</option>${[...new Set(catalog.channels.map(c=>c.category))].map(c=>`<option>${e(c)}</option>`).join('')}</select></label><span>12-hour guide · Scroll each row for more</span></div><div class="retro-guide" role="region" aria-label="Retro TV channel guide"><table><thead><tr><th>Channel</th><th colspan="3">On now and the next 12 hours →</th></tr></thead><tbody id="retro-rows"></tbody></table></div><p id="retro-empty" hidden>No matching channels or shows.</p><p class="retro-note">Times use your local clock. Archive and recorded commercial slots follow the source schedule. Channel180 uses your saved episode queue; its estimated times exclude Roku ads.</p></section>`;
+ container.innerHTML=`<section class="retro-tv"><header class="retro-header"><div><span class="eyebrow">SHEEPBOX CHANNELS</span><h1>Retro TV</h1><p>One more channel before bed.</p></div><label class="retro-header-search">Find a channel or show <input id="retro-search" type="search" placeholder="Channel, show or number"></label><button class="button ghost" data-retro="request">Request a channel</button><a class="button ghost" href="#home">Home</a><time id="retro-clock"></time></header><div class="retro-top"><div><div id="retro-video" class="player-surface retro-video" tabindex="0" aria-label="Retro TV player. Up and Down change channel."></div><div class="retro-controls"><button class="button secondary" data-retro="previous">‹ Channel</button><button class="button secondary" data-retro="next">Channel ›</button><button class="button" data-retro="live">Tune to now</button><button class="button ghost" data-retro="full">Full screen</button></div></div><div class="retro-info"><span class="eyebrow" id="retro-channel"></span><h2 id="retro-title"></h2><p id="retro-time"></p><p id="retro-description"></p><p id="retro-status" role="status" aria-live="polite"></p><div class="button-row"><button class="button" id="retro-play" data-retro="play" hidden>Play video</button><button class="button secondary" data-retro="retry">Retry video</button><a id="retro-source" class="button ghost" target="_blank" rel="noopener noreferrer">Source & credits ↗</a><a id="retro-stream" class="button ghost" target="_blank" rel="noopener noreferrer">Stream source ↗</a></div><p id="retro-provenance" class="retro-note"></p><p class="retro-note">Independent SheepBox channel names. Programming follows the <a href="${API}/v2/retro" target="_blank" rel="noopener noreferrer">SheepBox Retro TV feed</a>. Original media links are provided. Matching music channels use official Roku feeds. Source availability can change.</p><p id="retro-coverage" class="retro-note"></p></div></div><div class="retro-filters"><label>Browse <select id="retro-category"><option value="">All channels</option>${[...new Set(catalog.channels.map(c=>c.category))].map(c=>`<option>${e(c)}</option>`).join('')}</select></label><span>12-hour guide · Scroll each row for more</span></div><div class="retro-guide" role="region" aria-label="Retro TV channel guide"><table><thead><tr><th>Channel</th><th colspan="3">On now and the next 12 hours →</th></tr></thead><tbody id="retro-rows"></tbody></table></div><p id="retro-empty" hidden>No matching channels or shows.</p><p class="retro-note">Times use your local clock. Archive and recorded commercial slots follow the source schedule.</p></section>`;
  function guide(){
   const now=Date.now();get('clock').textContent=clock(now);
   const focus=get('rows').contains(document.activeElement)?document.activeElement.dataset.retroChannel:null;
-  const rows=catalog.channels.filter(c=>(!category||c.category===category)&&(!query||(c.number+' '+c.name+' '+c.category+' '+(c.kind==='news'?newsPrograms:c.programs).map(p=>p.title).join(' ')).toLowerCase().includes(query)));
+  const rows=catalog.channels.filter(c=>(!category||c.category===category)&&(!query||matchesRetroGuideSearch(c,query,
+   c.kind==='weather'?[{title:'Local forecast · Jazz'}]
+    :c.kind==='news'?(newsPrograms.length?referenceGuide({programs:newsPrograms},now):[{title:NEWS_TITLE}])
+    :referenceGuide(c,now))));
   get('empty').hidden=!!rows.length;
   get('rows').innerHTML=rows.map(c=>{
    const slots=c.kind==='weather'?[{title:'Local forecast · Jazz',live:'Live · Local weather'}]
     :c.kind==='news'?(newsPrograms.some(p=>p.end>now)?referenceGuide({programs:newsPrograms},now):[{title:NEWS_TITLE,live:'Live · BBC News'}])
-    :c.kind==='roku'&&knight?knight.queue.guide().map(p=>({title:`S${p.episode.seasonNumber} E${p.episode.episodeNumber} · ${p.episode.title}`,start:now+p.start*1000,end:now+p.end*1000,estimated:true})):referenceGuide(c,now);
-   const missing=c.kind==='roku'?(knightError||'Loading the next 12 hours…'):music(c)?(musicGuideError||'Loading Roku’s current guide…'):c.kind==='pluto'?(plutoGuideError||'Loading the current Pluto guide…'):'The source guide is unavailable. Retry shortly.';
-   return `<tr class="${c.id===channel.id?'selected':''}"><th><button data-retro-channel="${e(c.id)}" aria-pressed="${c.id===channel.id}"><b>${String(c.number).padStart(2,'0')}</b> ${e(c.name)}<small>${e(c.category)} · ${music(c)?'Roku':c.kind==='pluto'?'Pluto TV':c.kind==='roku'?'Roku':c.kind==='news'?'BBC News':'SheepBox Retro TV'}</small></button></th><td colspan="3"><div class="knight-guide-slots" tabindex="0" aria-label="${e(c.name)}: upcoming programs">${slots.length?slots.map((p,i)=>`<div><time>${p.live?p.live:`${i===0&&p.start<=now?'On now · ':''}${clock(p.start)}–${clock(p.end)}${p.estimated?' est.':''}`}</time><strong>${e(p.title)}</strong>${!p.live&&i===0&&p.start<=now?`<progress value="${now-p.start}" max="${p.end-p.start}" aria-label="Program progress"></progress>`:''}</div>`).join(''):`<div>${e(missing)}</div>`}</div></td></tr>`;
+    :referenceGuide(c,now);
+   const missing=music(c)?(musicGuideError||'Loading Roku’s current guide…'):c.kind==='pluto'?(plutoGuideError||'Loading the current Pluto guide…'):'The source guide is unavailable. Retry shortly.';
+   return `<tr class="${c.id===channel.id?'selected':''}"><th><button data-retro-channel="${e(c.id)}" aria-pressed="${c.id===channel.id}"><b>${String(c.number).padStart(2,'0')}</b> ${e(c.name)}<small>${e(c.category)} · ${music(c)?'Roku':c.kind==='pluto'?'Pluto TV':c.kind==='news'?'BBC News':'SheepBox Retro TV'}</small></button></th><td colspan="3"><div class="retro-guide-slots" tabindex="0" aria-label="${e(c.name)}: upcoming programs">${slots.length?slots.map((p,i)=>`<div><time>${p.live?p.live:`${i===0&&p.start<=now?'On now · ':''}${clock(p.start)}–${clock(p.end)}${p.estimated?' est.':''}`}</time><strong>${e(p.title)}</strong>${!p.live&&i===0&&p.start<=now?`<progress value="${now-p.start}" max="${p.end-p.start}" aria-label="Program progress"></progress>`:''}</div>`).join(''):`<div>${e(missing)}</div>`}</div></td></tr>`;
   }).join('');
   if(focus)[...get('rows').querySelectorAll('button')].find(b=>b.dataset.retroChannel===focus)?.focus({preventScroll:true});
-  if(knight)knight.save();
   const coverage=catalog.coverage;
-  get('coverage').textContent=!coverage?'Forecast FM, BBC News and Knight Rider use their own sources while the rest of the guide loads.'
+  get('coverage').textContent=!coverage?'Forecast FM and BBC News use their own sources while the rest of the guide loads.'
    :coverage.metadataComplete?`${catalog.channels.length} channels. Recorded stations cover at least 12 hours. Pluto availability can vary.`
    :`Source feed coverage: ${coverage.missingSchedules.length} station(s) have no current program, ${coverage.shortGuides.length} have less than 12 hours, ${coverage.missingNames.length} await names.`;
   if(coverage)get('coverage').textContent+=' Matching music channels use Roku’s own listings and advertising policy.';
@@ -112,7 +118,6 @@ export async function renderReferenceRetro(container,{signal,selected='',onSelec
   get('stream').hidden=!mediaUrl;get('provenance').textContent='Video source: '+label+(host?' · '+host:'')+' · Programming: SheepBox Retro TV feed';
  }
  function stop(){generation++;loading?.abort();weatherDisplay?.destroy();weatherDisplay=null;playback?.stop();playback=null;player?.stop();player=null;current=null;get('play').hidden=true;get('weather-location').hidden=true;get('weather-source').hidden=true;}
- const knightPromise=loadKnightRider({signal}).then(k=>{if(!signal.aborted){knight=k;guide();}return k;}).catch(error=>{knightError=error.message;if(!signal.aborted)guide();return null;});
  async function tune(force=false,useFallback=false){
   const now=Date.now(),slot=channel.kind==='ia'?referenceSlot(channel,now):null;
   if(!force&&((player&&['roku','pluto','weather','news'].includes(channel.kind))||(slot&&current?.item.id===slot.item.id&&current.start===slot.start&&current.segment.url===slot.segment.url)))return;
@@ -137,13 +142,6 @@ export async function renderReferenceRetro(container,{signal,selected='',onSelec
     const advance=()=>{if(!active())return;const last=track().id;if(++index>=tracks.length){tracks=shuffledWeatherJazz(last);index=0;}player.video.setAttribute('aria-label',track().title+' — Kevin MacLeod');get('stream').href=track().url;player.video.src=track().url;player.video.load();player.video.play().catch(()=>{if(active()){get('play').hidden=false;status('Press Play to hear the jazz.');}});};
     player=new WebPlayer(get('video'),{onStatus:text=>{if(active())status(text);},onEnded:advance});await player.open({kind:'video',url:track().url,live:true},{title:track().title+' — Kevin MacLeod'});if(!active())return;
     weather(own,track().title);get('play').hidden=false;try{await player.video.play();if(active())get('play').hidden=true;}catch{if(active())status('Ready — press Play to hear the jazz.');}return;
-   }
-   if(chosen.kind==='roku'){
-    const k=knight??await knightPromise;if(!active())return;if(!k)throw Error(knightError||'Knight Rider could not load.');
-    const episode=k.queue.current();get('title').textContent=`S${episode.seasonNumber} E${episode.episodeNumber} · ${episode.title}`;get('time').textContent='Your saved episode order · At least 12 hours planned';get('description').textContent=episode.description??'';sources({label:'The Roku Channel',url:'https://app.roku.com/watch/'+episode.id});get('provenance').textContent='Source: The Roku Channel · SheepBox bonus rotation';status('Authorizing Roku playback…');
-    const offer=await k.resolve({signal:loading.signal,continuePlayback:knightStarted});if(!active())return;
-    player=new WebPlayer(get('video'),{onStatus:text=>{if(active()){if(text==='Playing')knightStarted=true;status(text);}},onProgress:p=>{if(active()){k.queue.progress(p);k.save();}},onEnded:()=>{if(active()){k.queue.advance();k.save();tune(true);}}});
-    await player.open(offer,{position:k.queue.position,title:episode.title});return;
    }
    if(chosen.kind==='pluto'){
     if(music(chosen)){
@@ -203,7 +201,7 @@ export async function renderReferenceRetro(container,{signal,selected='',onSelec
  get('search').addEventListener('input',event=>{query=event.target.value.trim().toLowerCase();guide();},{signal});get('category').addEventListener('change',event=>{category=event.target.value;guide();},{signal});
  document.addEventListener('keydown',event=>{if(event.target.closest?.('dialog')||event.target.matches?.('input,select,textarea')||event.ctrlKey||event.altKey||event.metaKey)return;if(/^[0-9]$/.test(event.key)){digits+=event.key;clearTimeout(digitTimer);status('Channel '+digits);digitTimer=setTimeout(()=>{const found=catalog.channels.find(c=>c.number===Number(digits));digits='';if(found){channel=found;tune(true);}else status('That channel is not in the lineup.');},800);event.preventDefault();}if(get('video').contains(event.target)&&['ArrowUp','ChannelUp','ArrowDown','ChannelDown'].includes(event.key)){event.preventDefault();event.stopImmediatePropagation();change(['ArrowUp','ChannelUp'].includes(event.key)?1:-1);}},{signal,capture:true});
  const timer=setInterval(()=>{if(current&&Date.now()>=current.end)tune();if(current&&Date.now()<current.start)tune(true);},500),guideTimer=setInterval(guide,30000),refreshTimer=setInterval(refresh,600000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-catalog.fetchedAt>600000)refresh();else if(!['roku','pluto','news'].includes(channel.kind))tune(true);guide();}},{signal});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(Date.now()-catalog.fetchedAt>600000)refresh();else if(!['pluto','news'].includes(channel.kind))tune(true);guide();}},{signal});
  signal.addEventListener('abort',()=>{stop();clearInterval(timer);clearInterval(guideTimer);clearInterval(refreshTimer);clearTimeout(digitTimer);},{once:true});
  const weatherButton=document.createElement('button');weatherButton.className='button secondary';weatherButton.id='retro-weather-location';weatherButton.textContent='Weather location';weatherButton.hidden=true;
  weatherButton.addEventListener('click',()=>showWeatherLocation({signal,area:weatherOverride,onChange:area=>{weatherOverride=area;clearWeatherCache();if(channel.kind==='weather')tune(true);}}),{signal});

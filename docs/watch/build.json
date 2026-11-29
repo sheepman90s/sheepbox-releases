@@ -1,6 +1,6 @@
 {
   "version": "2.0.0-RC7",
-  "revision": "359f06904564",
+  "revision": "e68e5ffb429d",
   "catalogGeneratedAt": "2026-11-28T17:05:55.880Z",
   "titles": 78551,
   "live": 1687,
@@ -1181,7 +1181,7 @@
     },
     {
       "path": "retro.css",
-      "sha256": "0f62025ccacbaa7c095572682ad9f75bda1e4744eb024db25027ed45901160d7"
+      "sha256": "81bdec05204ccd802643d77de490ea17754476bbb5be7dd5b640e4aff000bb91"
     },
     {
       "path": "src/ads.mjs",
@@ -1230,14 +1230,6 @@
     {
       "path": "src/guide.mjs",
       "sha256": "69aa9950bee44fd8fc9a8589b6f3a6079d17a8f8681d2934ca3e1aeca311fe54"
-    },
-    {
-      "path": "src/knight-rider-queue.mjs",
-      "sha256": "9e399c45469f5964e84cb3cb96f6d6b045a75bf0d571a08c3d8a3b9fb064ebc5"
-    },
-    {
-      "path": "src/knight-rider.mjs",
-      "sha256": "0d34410bc8cb02094f22083e7dbff6c1873d8ad02e2ffc65018c50d2b9b8c598"
     },
     {
       "path": "src/maintenance.mjs",
@@ -1293,7 +1285,7 @@
     },
     {
       "path": "src/retro-reference.mjs",
-      "sha256": "3baaa34805502241721292aed13051448550a6b8fe05b3d8a13905591326740f"
+      "sha256": "1d3a8839298b18824e2cdc071bd5d308fa51995dfeadb96850e9e5ae7402fa17"
     },
     {
       "path": "src/retro-weather-music.mjs",
@@ -1305,7 +1297,7 @@
     },
     {
       "path": "src/retro.mjs",
-      "sha256": "7e86898f753b1416013134951e2396be774ca1a45408fd08cd9f31b58dedec31"
+      "sha256": "f2eed9b2d235c173bee3b53ea0b21690ed67049f8019822da0d1974dcd232260"
     },
     {
       "path": "src/revry.mjs",
@@ -1389,7 +1381,7 @@
     },
     {
       "path": "sw.js",
-      "sha256": "21a35a99012159755e54c6914d4ac6a9a1fd8e3eeb27c5007dbe6f8e3670f54a"
+      "sha256": "ca7c84a02bdf8650024c254507727053f8af4b5ccfed69bb6f6338c839a96487"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
