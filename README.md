@@ -24,11 +24,11 @@ SheepBox brings free streaming services together in an Android TV and Google TV 
 
 Requires Android 6.0 or later. Install updates over the existing app to retain settings, favorites and history.
 
-## Android 2.1.0-RC9 test release
+## Android 2.1.0-RC10 test release
 
-[Download RC9 (build 224)](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0-RC9/sheepbox-tv-vod-2.1.0-RC9-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0-RC9/sheepbox-tv-vod-2.1.0-RC9-release.apk.sha256) / [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.1.0-RC9).
+[Download RC10 (build 225)](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0-RC10/sheepbox-tv-vod-2.1.0-RC10-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0-RC10/sheepbox-tv-vod-2.1.0-RC10-release.apk.sha256) / [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.1.0-RC10).
 
-RC9 adds channel and show search to the Retro TV guide and gives the guide tighter rows. Down moves from the toolbar through playback controls into the guide. Up brings focus back through the controls or reveals the menu in fullscreen. Install over the existing app to retain personal data. Enable **Include test versions** for in-app RC updates.
+RC10 lets you build Personal Channels from one or more Shelves in My SheepBox. Create a PIN-protected watch link to play the channel's Internet Archive and NASA+ programs in a browser. Scan its QR code from your TV to open the link on your phone. Install over the existing app to retain personal data. Enable **Include test versions** for in-app RC updates.
 
 [Previous RC4](RELEASE_2_1_0_RC4.md) remains available.
 
@@ -39,7 +39,7 @@ RC9 adds channel and show search to the Retro TV guide and gives the guide tight
 3. Open the APK and follow Android's installation prompts.
 4. Start SheepBox. On Demand catalogues load when first opened and use saved metadata caches on later visits.
 
-For updates, open **Settings > App updates**, then select **Check for updates now**. Turn on **Include test versions** to receive RC9 and future test releases. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
+For updates, open **Settings > App updates**, then select **Check for updates now**. Turn on **Include test versions** to receive RC10 and future test releases. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
 
 Signing certificate SHA-256: `a8ee97fd44e560a1b2921ce87e73a9e76b22a336de1bfc0f5723d846b693acff`
 
