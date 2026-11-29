@@ -24,11 +24,11 @@ SheepBox brings free streaming services together in an Android TV and Google TV 
 
 Requires Android 6.0 or later. Install updates over the existing app to retain settings, favorites and history.
 
-## Android 2.1.0-RC12 test release
+## Android 2.1.0-RC13 test release
 
-[Download RC12 (build 227)](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0-RC12/sheepbox-tv-vod-2.1.0-RC12-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0-RC12/sheepbox-tv-vod-2.1.0-RC12-release.apk.sha256) / [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.1.0-RC12).
+[Download RC13 (build 228)](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0-RC13/sheepbox-tv-vod-2.1.0-RC13-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0-RC13/sheepbox-tv-vod-2.1.0-RC13-release.apk.sha256) / [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.1.0-RC13).
 
-RC12 fixes returning from the top toolbar to the My TV list and scrolling with the remote. New or updated personal channel watch links keep selections from all providers. The PIN-protected page plays browser-compatible titles and offers a link for titles that require the provider’s own player. Install over the existing app to retain personal data. Enable **Include test versions** for in-app RC updates.
+RC13 gives the My TV shelves more room on screen. When you return from the toolbar, the remote restores focus to the shelf control you were using and keeps your place in the list. Install over the existing app to retain personal data. Enable **Include test versions** for in-app RC updates.
 
 [Previous RC4](RELEASE_2_1_0_RC4.md) remains available.
 
@@ -39,7 +39,7 @@ RC12 fixes returning from the top toolbar to the My TV list and scrolling with t
 3. Open the APK and follow Android's installation prompts.
 4. Start SheepBox. On Demand catalogues load when first opened and use saved metadata caches on later visits.
 
-For updates, open **Settings > App updates**, then select **Check for updates now**. Turn on **Include test versions** to receive RC12 and future test releases. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
+For updates, open **Settings > App updates**, then select **Check for updates now**. Turn on **Include test versions** to receive RC13 and future test releases. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
 
 Signing certificate SHA-256: `a8ee97fd44e560a1b2921ce87e73a9e76b22a336de1bfc0f5723d846b693acff`
 
