@@ -16,21 +16,20 @@ SheepBox brings free streaming services together in an Android TV and Google TV 
 
 | Version | Download | Details |
 |---|---|---|
-| **2.0.0 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.0.0) |
+| **2.1.0 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.1.0) |
 
-[Versioned 2.0.0 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.0.0/sheepbox-tv-vod-2.0.0-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.0.0/sheepbox-tv-vod-2.0.0-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
+[Versioned 2.1.0 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0/sheepbox-tv-vod-2.1.0-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0/sheepbox-tv-vod-2.1.0-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
 
-**2.0.0 / Android build215** promotes the tested RC12 feature set to stable. Install over 1.9.0 or an existing 2.0 release candidate to retain personal data. Test-version opt-in is not required.
+**2.1.0 / Android build 231** promotes the tested RC15 feature set to the standard update channel. Install over your existing SheepBox app to keep your settings and library.
 
 Requires Android 6.0 or later. Install updates over the existing app to retain settings, favorites and history.
 
-## Android 2.1.0-RC15 test release
+## New in 2.1.0
 
-[Download RC15 (build 230)](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0-RC15/sheepbox-tv-vod-2.1.0-RC15-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0-RC15/sheepbox-tv-vod-2.1.0-RC15-release.apk.sha256) / [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.1.0-RC15).
+- Retro TV has a searchable 12-hour guide, number entry, local weather and jazz on channel 1, and live BBC News on channel 2.
+- My SheepBox shelves can feed personal channels across your library. Add to an existing rotation or share a PIN-protected watch link by QR code.
+- Android TV side menus use consistent spacing and theme colors. Loading screens show progress and the SheepBox mascot.
 
-RC15 gives the Web Cams country picker the same sidebar as the camera categories. My SheepBox highlights the active tab with a theme-colored fill in place of the half-width underline. Install over the existing app to retain personal data. Enable **Include test versions** for in-app RC updates.
-
-[Previous RC4](RELEASE_2_1_0_RC4.md) remains available.
 
 ## Install and update
 
@@ -39,7 +38,7 @@ RC15 gives the Web Cams country picker the same sidebar as the camera categories
 3. Open the APK and follow Android's installation prompts.
 4. Start SheepBox. On Demand catalogues load when first opened and use saved metadata caches on later visits.
 
-For updates, open **Settings > App updates**, then select **Check for updates now**. Turn on **Include test versions** to receive RC15 and future test releases. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
+For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 2.1.0 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
 
 Signing certificate SHA-256: `a8ee97fd44e560a1b2921ce87e73a9e76b22a336de1bfc0f5723d846b693acff`
 
