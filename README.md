@@ -6,7 +6,7 @@
 
 **Free live TV, movies and shows. One app, one remote.**
 
-[Website](https://sheepman90s.github.io/sheepbox-releases/) · [Web preview](https://sheepman90s.github.io/sheepbox-releases/watch/) · [Providers](PROVIDERS.md) · [Roadmap](ROADMAP.md) · [Report a problem](https://github.com/sheepman90s/sheepbox-releases/issues/new?template=bug_report.yml) · [Request a channel](https://github.com/sheepman90s/sheepbox-releases/issues/new?template=channel_request.yml) · [Request a feature](https://github.com/sheepman90s/sheepbox-releases/issues/new?template=feature_request.yml)
+[Website](https://sheepman90s.github.io/sheepbox-releases/) · [Web preview](https://watch.sheepbox.tv/) · [Providers](PROVIDERS.md) · [Roadmap](ROADMAP.md) · [Report a problem](https://github.com/sheepman90s/sheepbox-releases/issues/new?template=bug_report.yml) · [Request a channel](https://github.com/sheepman90s/sheepbox-releases/issues/new?template=channel_request.yml) · [Request a feature](https://github.com/sheepman90s/sheepbox-releases/issues/new?template=feature_request.yml)
 
 </div>
 
@@ -66,7 +66,7 @@ Screenshots are from the 1.9.0 release-candidate series. See [supported provider
 
 Retro TV provides a separate **179-station continuous guide** with channel numbers, categories, full-screen playback and **Request a channel**. [Release notes and limitations](RELEASE_2_1_0_RC2.md).
 
-[Open SheepBox Web RC7](https://sheepman90s.github.io/sheepbox-releases/watch/) in a desktop or mobile browser. The RC7 release snapshot contains 78,527 top-level On Demand entries, 1,687 live listings and 3,892 webcams. PBS adds 12,012 free full-length videos across 307 shows, including NOVA and FRONTLINE. FreeTV adds 679 films, 7,691 episodes, 345 playable shows and 12 live channels. Revry and FreeTV protected videos play inside SheepBox using normal browser Widevine and the publisher's original advertising. Protected playback needs a compatible browser; the publisher link remains available.
+[Open SheepBox Web](https://watch.sheepbox.tv/) in a desktop or mobile browser. The RC7 release snapshot contains 78,527 top-level On Demand entries, 1,687 live listings and 3,892 webcams. PBS adds 12,012 free full-length videos across 307 shows, including NOVA and FRONTLINE. FreeTV adds 679 films, 7,691 episodes, 345 playable shows and 12 live channels. Revry and FreeTV protected videos play inside SheepBox using normal browser Widevine and the publisher's original advertising. Protected playback needs a compatible browser; the publisher link remains available.
 
 Plex adds 30,965 movies and 2,840 shows from its complete supported free root and genre directories. Opening a show loads all available seasons and free episodes before displaying the list, then caches it. Search covers movie/show titles and episodes from opened shows.
 
