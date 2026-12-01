@@ -16,15 +16,20 @@ SheepBox brings free streaming services together in an Android TV and Google TV 
 
 | Version | Download | Details |
 |---|---|---|
-| **2.1.0 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.1.0) |
+| **2.1.1 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.1.1) |
 
-[Versioned 2.1.0 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0/sheepbox-tv-vod-2.1.0-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.0/sheepbox-tv-vod-2.1.0-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
+[Versioned 2.1.1 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.1/sheepbox-tv-vod-2.1.1-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.1/sheepbox-tv-vod-2.1.1-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
 
-**2.1.0 / Android build 231** promotes the tested RC15 feature set to the standard update channel. Install over your existing SheepBox app to keep your settings and library.
+**2.1.1 / Android build 236** is available through the standard update channel. Install over your existing SheepBox app to keep your settings and library.
 
 Requires Android 6.0 or later. Install updates over the existing app to retain settings, favorites and history.
 
-## New in 2.1.0
+## New in 2.1.1
+
+- Browse 2,172 Movie Central film listings on Android and the web, then play a film through the publisher’s official YouTube player.
+- What’s Trending shows TMDB rankings for titles available in SheepBox. Supported title pages include genres, ratings and cast.
+
+## Previous release 2.1.0
 
 - Retro TV has a searchable 12-hour guide, number entry, local weather and jazz on channel 1, and live BBC News on channel 2.
 - My SheepBox shelves can feed personal channels across your library. Add to an existing rotation or share a PIN-protected watch link by QR code.
@@ -38,7 +43,7 @@ Requires Android 6.0 or later. Install updates over the existing app to retain s
 3. Open the APK and follow Android's installation prompts.
 4. Start SheepBox. On Demand catalogues load when first opened and use saved metadata caches on later visits.
 
-For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 2.1.0 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
+For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 2.1.1 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
 
 Signing certificate SHA-256: `a8ee97fd44e560a1b2921ce87e73a9e76b22a336de1bfc0f5723d846b693acff`
 
