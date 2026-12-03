@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-02T05:27:54.017Z",
+  "generatedAt": "2026-12-03T09:56:43.988Z",
   "sources": {
     "nasaplus": {
       "complete": true,
-      "generatedAt": "2026-12-02T05:18:45.575Z",
+      "generatedAt": "2026-12-03T09:48:30.056Z",
       "titles": 608,
       "series": 58,
       "publisherRows": 608,
@@ -34,7 +34,7 @@
       "country": "us",
       "stationDirectoryComplete": true,
       "stations": 279,
-      "live": 206,
+      "live": 210,
       "latestNewscasts": 269,
       "latestStationsChecked": 279,
       "latestDirectoryComplete": true,
@@ -43,7 +43,7 @@
       "failedStationIds": [],
       "selection": "Complete advertised live directory plus fresh-resolving latest-newscast cards only where a current supported guest offer was confirmed. No expiring clip or playback URL is persisted.",
       "complete": true,
-      "generatedAt": "2026-12-02T05:19:36.037Z"
+      "generatedAt": "2026-12-03T09:48:48.112Z"
     },
     "xumo": {
       "source": "Xumo current public website regional live directory",
@@ -52,19 +52,19 @@
       "live": 457,
       "onDemandIncluded": false,
       "advertising": "Fresh publisher SSAI offers and full ad query parameters retained; no client VMAP or tracking URL is supplied by the current live offer.",
-      "generatedAt": "2026-12-02T05:19:36.206Z"
+      "generatedAt": "2026-12-03T09:48:48.292Z"
     },
     "cw": {
       "source": "The CW current public web live directory",
       "complete": true,
-      "publisherRows": 76,
-      "live": 76,
+      "publisherRows": 77,
+      "live": 77,
       "unsupportedRows": 0,
       "onDemandIncluded": false,
       "country": "us",
       "countrySource": "The CW US web-service lineup; no per-channel international rights or country override is asserted.",
       "advertising": "Fresh publisher fast_params and all offered SSAI stream queries retained. Preplay, client preroll, subscriber and protected modes are excluded.",
-      "generatedAt": "2026-12-02T05:19:37.252Z"
+      "generatedAt": "2026-12-03T09:48:48.852Z"
     },
     "yupptv": {
       "source": "YuppTV current public free guest guide",
@@ -78,7 +78,7 @@
       "publicRestProtocol": "Authorized public page/content and page/stream endpoints; no encrypted web-envelope configuration is required.",
       "playbackScope": "Directory availability is checked again on play. Region, access, clear-HLS availability and advertising can change.",
       "complete": true,
-      "generatedAt": "2026-12-02T05:19:40.225Z"
+      "generatedAt": "2026-12-03T09:48:50.504Z"
     },
     "worldtv": {
       "name": "World TV — official broadcasters",
@@ -168,25 +168,25 @@
       "source": "Complete Filmzie public MOVIE and TV_SHOW directories with all published seasons reconciled against current episode details",
       "complete": true,
       "movieDirectoryComplete": true,
-      "publisherRows": 4431,
-      "rowsRead": 4431,
-      "pages": 45,
-      "movies": 4431,
+      "publisherRows": 3569,
+      "rowsRead": 3569,
+      "pages": 36,
+      "movies": 3569,
       "excludedRows": 0,
       "seriesIncluded": true,
       "allPlaybackOffersChecked": false,
       "countrySource": "No catalogue country is supplied; real publisher guest offers determine current availability without country overrides.",
       "advertising": "Fresh original public VMAP URL and all returned breaks are passed to Google IMA. Only current CPM main-feature HLS offers are accepted.",
-      "generatedAt": "2026-12-02T05:19:06.821Z",
+      "generatedAt": "2026-12-03T09:48:39.032Z",
       "seriesDirectoryComplete": true,
       "providerWideComplete": true,
-      "seriesDirectoryRows": 199,
+      "seriesDirectoryRows": 166,
       "seriesPages": 2,
-      "series": 199,
-      "episodes": 2221,
-      "seasons": 264,
+      "series": 166,
+      "episodes": 1901,
+      "seasons": 225,
       "excludedSeries": 0,
-      "excludedEpisodes": 4,
+      "excludedEpisodes": 5,
       "scope": "Complete supported public movie and series directories, all published seasons and currently listed guest episode metadata. Current free CPM playback and all publisher advertising/access restrictions are checked again when you watch."
     },
     "redbull": {
