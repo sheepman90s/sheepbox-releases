@@ -16,15 +16,22 @@ SheepBox brings free streaming services together in an Android TV and Google TV 
 
 | Version | Download | Details |
 |---|---|---|
-| **2.1.2 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.1.2) |
+| **2.1.3 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.1.3) |
 
-[Versioned 2.1.2 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.2/sheepbox-tv-vod-2.1.2-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.2/sheepbox-tv-vod-2.1.2-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
+[Versioned 2.1.3 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.3/sheepbox-tv-vod-2.1.3-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.3/sheepbox-tv-vod-2.1.3-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
 
-**2.1.2 / Android build 242** is available through the standard update channel. Install over your existing SheepBox app to keep your settings and library.
+**2.1.3 / Android build 252** is available through the standard update channel. Install over your existing SheepBox app to keep your settings and library.
 
 Requires Android 6.0 or later. Install updates over the existing app to retain settings, favorites and history.
 
-## New in 2.1.2
+## New in 2.1.3
+
+- Open a private library from the saved names on your device. Pair devices to sync a profile’s shelves and personal channels.
+- Find more than 56,000 music videos under On Demand and see What’s Trending on Home.
+- On Android TV, press Down from Personal Channels to reach a saved channel. On the web, use Browse saved channels after opening your library.
+- The startup artwork shows **Opening SheepBox…**, and My SheepBox shows when your library is opening.
+
+## Previous release 2.1.2
 
 - In My SheepBox, creating a personal channel opens its numbered playlist. Select **View playlist** on an existing channel to see its saved titles and live stations.
 - On Demand adds 34 Mainframe Studios videos, 155 Power Rangers episodes and 100 condensed Professional Women’s Hockey League replays.
@@ -50,7 +57,7 @@ Requires Android 6.0 or later. Install updates over the existing app to retain s
 3. Open the APK and follow Android's installation prompts.
 4. Start SheepBox. On Demand catalogues load when first opened and use saved metadata caches on later visits.
 
-For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 2.1.2 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
+For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 2.1.3 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
 
 Signing certificate SHA-256: `a8ee97fd44e560a1b2921ce87e73a9e76b22a336de1bfc0f5723d846b693acff`
 
