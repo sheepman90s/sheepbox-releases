@@ -16,15 +16,21 @@ SheepBox brings free streaming services together in an Android TV and Google TV 
 
 | Version | Download | Details |
 |---|---|---|
-| **2.1.3 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.1.3) |
+| **2.2.0 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.2.0) |
 
-[Versioned 2.1.3 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.3/sheepbox-tv-vod-2.1.3-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.1.3/sheepbox-tv-vod-2.1.3-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
+[Versioned 2.2.0 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.2.0/sheepbox-tv-vod-2.2.0-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.2.0/sheepbox-tv-vod-2.2.0-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
 
-**2.1.3 / Android build 252** is available through the standard update channel. Install over your existing SheepBox app to keep your settings and library.
+**2.2.0 / Android build 262** is available through the standard update channel. Install over your existing SheepBox app to keep your settings and library.
 
 Requires Android 6.0 or later. Install updates over the existing app to retain settings, favorites and history.
 
-## New in 2.1.3
+## New in 2.2.0
+
+- Expand an On Demand provider to choose a genre, collection, or season. Under YouTube, browse search results, free movies, and TV episodes in a grid of thumbnails.
+- Record a Retro TV program from the guide, including its breaks. A red dot marks programs that are recording. Open **Record program → Manage recordings** to stop one.
+- Link your own Google Drive under **Recordings → Google Drive** to save a private copy of a finished recording or restore one to your device.
+
+## Previous release 2.1.3
 
 - Open a private library from the saved names on your device. Pair devices to sync a profile’s shelves and personal channels.
 - Find more than 56,000 music videos under On Demand and see What’s Trending on Home.
@@ -57,7 +63,7 @@ Requires Android 6.0 or later. Install updates over the existing app to retain s
 3. Open the APK and follow Android's installation prompts.
 4. Start SheepBox. On Demand catalogues load when first opened and use saved metadata caches on later visits.
 
-For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 2.1.3 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
+For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 2.2.0 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
 
 Signing certificate SHA-256: `a8ee97fd44e560a1b2921ce87e73a9e76b22a336de1bfc0f5723d846b693acff`
 
