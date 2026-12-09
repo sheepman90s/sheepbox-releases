@@ -17,6 +17,7 @@ SheepBox brings free streaming services together in an Android TV and Google TV 
 | Version | Download | Details |
 |---|---|---|
 | **2.2.1 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.2.1) |
+| **2.3.0-RC1 test** | [Download RC1 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.3.0-RC1/sheepbox-tv-vod-2.3.0-RC1-release.apk) | Browse 2,262 magazine collections by category. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.3.0-RC1) |
 
 [Versioned 2.2.1 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.2.1/sheepbox-tv-vod-2.2.1-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.2.1/sheepbox-tv-vod-2.2.1-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
 
