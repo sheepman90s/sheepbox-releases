@@ -17,7 +17,7 @@ SheepBox brings free streaming services together in an Android TV and Google TV 
 | Version | Download | Details |
 |---|---|---|
 | **2.2.1 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.2.1) |
-| **2.3.0-RC4 test** | [Download RC4 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.3.0-RC4/sheepbox-tv-vod-2.3.0-RC4-release.apk) | Browse magazine categories beside the cover grid with your TV remote. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.3.0-RC4) |
+| **2.3.0-RC6 test** | [Download RC6 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.3.0-RC6/sheepbox-tv-vod-2.3.0-RC6-release.apk) | Tune to Retro TV channels 181 and 182 for live 80s and 90s radio. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.3.0-RC6) |
 
 [Versioned 2.2.1 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.2.1/sheepbox-tv-vod-2.2.1-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.2.1/sheepbox-tv-vod-2.2.1-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
 
