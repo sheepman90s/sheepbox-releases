@@ -16,16 +16,22 @@ SheepBox brings free streaming services together in an Android TV and Google TV 
 
 | Version | Download | Details |
 |---|---|---|
-| **2.2.1 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.2.1) |
-| **2.3.0-RC6 test** | [Download RC6 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.3.0-RC6/sheepbox-tv-vod-2.3.0-RC6-release.apk) | Tune to Retro TV channels 181 and 182 for live 80s and 90s radio. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.3.0-RC6) |
+| **2.3.0 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.3.0) |
 
-[Versioned 2.2.1 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.2.1/sheepbox-tv-vod-2.2.1-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.2.1/sheepbox-tv-vod-2.2.1-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
+[Versioned 2.3.0 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.3.0/sheepbox-tv-vod-2.3.0-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.3.0/sheepbox-tv-vod-2.3.0-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
 
-**2.2.1 / Android build 264** is available through the standard update channel. Install over your existing SheepBox app to keep your settings and library.
+**2.3.0 / Android build 278** is available through the standard update channel. Install over your existing SheepBox app to keep your settings and library.
 
 Requires Android 6.0 or later. Install updates over the existing app to retain settings, favorites and history.
 
-## New in 2.2.1
+## New in 2.3.0
+
+- Browse Audiobooks, Art on TV, Sounds of Yellowstone, Tech Talks, Vintage Jukebox and ShortsTV under On Demand. Expand a provider to choose a category.
+- Open Historic Front Pages under Magazines to search historic U.S. newspaper issues by keyword, city or publication date.
+- Find NOAA Live Dive under Web Cams > United States. In port, the listing shows the ship's status and position map.
+- Tune to Retro TV channels 181 and 182 for live 80s and 90s radio.
+
+## Previous release 2.2.1
 
 - Fixed a playback failure that kept some Fawesome and Popcornflix movies from starting.
 
@@ -68,7 +74,7 @@ Requires Android 6.0 or later. Install updates over the existing app to retain s
 3. Open the APK and follow Android's installation prompts.
 4. Start SheepBox. On Demand catalogues load when first opened and use saved metadata caches on later visits.
 
-For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 2.2.1 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
+For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 2.3.0 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
 
 Signing certificate SHA-256: `a8ee97fd44e560a1b2921ce87e73a9e76b22a336de1bfc0f5723d846b693acff`
 
