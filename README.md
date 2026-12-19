@@ -16,15 +16,21 @@ SheepBox brings free streaming services together in an Android TV and Google TV 
 
 | Version | Download | Details |
 |---|---|---|
-| **2.3.5 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.3.5) |
+| **2.3.6 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.3.6) |
 
-[Versioned 2.3.5 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.3.5/sheepbox-tv-vod-2.3.5-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.3.5/sheepbox-tv-vod-2.3.5-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
+[Versioned 2.3.6 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.3.6/sheepbox-tv-vod-2.3.6-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.3.6/sheepbox-tv-vod-2.3.6-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
 
-**2.3.5 / Android build 283** is available through the standard update channel. Install over your existing SheepBox app to keep your settings and library.
+**2.3.6 / Android build 284** is available through the standard update channel. Install over your existing SheepBox app to keep your settings and library.
 
 Requires Android 6.0 or later. Install updates over the existing app to retain settings, favorites and history.
 
-## New in 2.3.5
+## New in 2.3.6
+
+- Browse thumbnails, artist and song titles, genres and running times. The Christmas collection uses the same layout.
+- Move between videos with the directional pad. Press **OK** to play, then **Back** to return to the same tile.
+- Hold **OK** for options, including adding the video to Favorites.
+
+## Previous release 2.3.5
 
 - Tune to **209, Benny and the Jests**, for 58 episodes of *The Benny Hill Show* and 11 specials.
 - On Android TV, newspapers open with the top menu hidden. Press **Up** at the top of the page to bring it back.
@@ -107,7 +113,7 @@ Requires Android 6.0 or later. Install updates over the existing app to retain s
 3. Open the APK and follow Android's installation prompts.
 4. Start SheepBox. On Demand catalogues load when first opened and use saved metadata caches on later visits.
 
-For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 2.3.5 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
+For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 2.3.6 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
 
 Signing certificate SHA-256: `a8ee97fd44e560a1b2921ce87e73a9e76b22a336de1bfc0f5723d846b693acff`
 
