@@ -16,15 +16,21 @@ SheepBox brings free streaming services together in an Android TV and Google TV 
 
 | Version | Download | Details |
 |---|---|---|
-| **2.3.4 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.3.4) |
+| **2.3.5 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.3.5) |
 
-[Versioned 2.3.4 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.3.4/sheepbox-tv-vod-2.3.4-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.3.4/sheepbox-tv-vod-2.3.4-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
+[Versioned 2.3.5 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.3.5/sheepbox-tv-vod-2.3.5-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.3.5/sheepbox-tv-vod-2.3.5-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
 
-**2.3.4 / Android build 282** is available through the standard update channel. Install over your existing SheepBox app to keep your settings and library.
+**2.3.5 / Android build 283** is available through the standard update channel. Install over your existing SheepBox app to keep your settings and library.
 
 Requires Android 6.0 or later. Install updates over the existing app to retain settings, favorites and history.
 
-## New in 2.3.4
+## New in 2.3.5
+
+- Tune to **209, Benny and the Jests**, for 58 episodes of *The Benny Hill Show* and 11 specials.
+- On Android TV, newspapers open with the top menu hidden. Press **Up** at the top of the page to bring it back.
+- In Music Videos on Android TV, press **OK** to show playback controls and **Down** to return to the video.
+
+## Previous release 2.3.4
 
 - Tune to **02** for Retro News. Its 102 classic broadcasts replace the BBC News feed in Retro TV.
 - Explore eight new channels from **201 through 208**, including Midnight Marquee, Game Show Replay, Cartoon Club and Retro Commercials.
@@ -101,7 +107,7 @@ Requires Android 6.0 or later. Install updates over the existing app to retain s
 3. Open the APK and follow Android's installation prompts.
 4. Start SheepBox. On Demand catalogues load when first opened and use saved metadata caches on later visits.
 
-For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 2.3.4 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
+For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 2.3.5 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
 
 Signing certificate SHA-256: `a8ee97fd44e560a1b2921ce87e73a9e76b22a336de1bfc0f5723d846b693acff`
 
@@ -129,7 +135,7 @@ Screenshots are from the 1.9.0 release-candidate series. See [supported provider
 
 Retro TV provides a separate **189-station continuous guide** with channel numbers, categories, full-screen playback and **Request a channel**. [Release notes and limitations](RELEASE_2_1_0_RC2.md).
 
-[Open SheepBox Web](https://watch.sheepbox.tv/) in a desktop or mobile browser. The 2.3.4 web catalog includes 270,274 On Demand entries and 4,328 Live TV listings. PBS adds 12,012 free full-length videos across 307 shows, including NOVA and FRONTLINE. FreeTV adds 679 films, 7,691 episodes, 345 playable shows and 12 live channels. Revry and FreeTV protected videos play inside SheepBox using normal browser Widevine and the publisher's original advertising. Protected playback needs a compatible browser; the publisher link remains available.
+[Open SheepBox Web](https://watch.sheepbox.tv/) in a desktop or mobile browser. The 2.3.5 web catalog includes 270,274 On Demand entries and 4,328 Live TV listings. PBS adds 12,012 free full-length videos across 307 shows, including NOVA and FRONTLINE. FreeTV adds 679 films, 7,691 episodes, 345 playable shows and 12 live channels. Revry and FreeTV protected videos play inside SheepBox using normal browser Widevine and the publisher's original advertising. Protected playback needs a compatible browser; the publisher link remains available.
 
 Plex adds 30,965 movies and 2,840 shows from its complete supported free root and genre directories. Opening a show loads all available seasons and free episodes before displaying the list, then caches it. Search covers movie/show titles and episodes from opened shows.
 
