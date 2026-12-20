@@ -10,7 +10,6 @@ var catalogs = {
   runtime: "runtime.json",
   freetv: "freetv.json",
   revry: "revry.json",
-  cdnlive: "cdnlive.json",
   archive: "catalog.json",
   nasaplus: "catalog.json",
   nfb: "catalog.json",
@@ -2090,136 +2089,6 @@ function countryCode(value) {
   return code === "gb" ? "uk" : /^[a-z]{2}$/.test(code) ? code : "";
 }
 
-// web/src/cdnlive.mjs
-var CDN_LIVE_CATALOG = "https://api.cdnlivetv.tv/api/v1/channels/?user=cdnlivetv&plan=free";
-var CDN_LIVE_SPORTS = "https://api.cdnlivetv.tv/api/v1/events/sports/?user=cdnlivetv&plan=free";
-var HASH = /^[a-f0-9]{64}$/;
-function cdnLivePlayerUrl(raw) {
-  if (!safeUrl(raw, ["cdnlivetv.tv"])) return "";
-  const u = new URL(raw), keys = [...u.searchParams.keys()];
-  return !u.hash && u.pathname === "/api/v1/channels/player/" && keys.sort().join(",") === "code,name,plan,user" && keys.every((k) => u.searchParams.getAll(k).length === 1) && u.searchParams.get("user") === "cdnlivetv" && u.searchParams.get("plan") === "free" && u.searchParams.get("name") ? raw : "";
-}
-function cdnLiveMediaUrl(raw) {
-  if (!safeUrl(raw, ["cdnlivetv.tv"])) return "";
-  const u = new URL(raw), token = u.searchParams.get("token");
-  return !u.hash && /^\/secure\/api\/v1\/[a-f0-9]{24}\/playlist\.m3u8$/.test(u.pathname) && [...u.searchParams.keys()].join(",") === "token" && token?.length > 0 && token.length <= 8192 ? raw : "";
-}
-function parseCdnLiveMedia(html) {
-  if (typeof html !== "string" || html.length > 1048576) throw Error("CDNLive changed its player response.");
-  const source = /source\s*:\s*\{\s*src\s*:\s*([A-Za-z_$][\w$]*)/.exec(html)?.[1];
-  if (!source) throw Error("CDNLive did not supply a guest media declaration.");
-  const declarations = [...html.matchAll(new RegExp("\\bvar\\s+" + source.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*=\\s*([^;]+);", "g"))];
-  if (declarations.length !== 1 || declarations[0][1].length > 16384) throw Error("CDNLive changed its media declaration.");
-  const pieces = declarations[0][1].split("+").map((s) => /^[A-Za-z_$][\w$]*\(\s*([A-Za-z_$][\w$]*)\s*\)$/.exec(s.trim())?.[1]);
-  if (!pieces.length || pieces.length > 128 || pieces.some((p) => !p)) throw Error("CDNLive changed its media format.");
-  const constants = /* @__PURE__ */ new Map();
-  for (const m of html.matchAll(/\bvar\s+([A-Za-z_$][\w$]*)\s*=\s*'([\w-]+)'/g)) {
-    if (!constants.has(m[1])) constants.set(m[1], []);
-    constants.get(m[1]).push(m[2]);
-  }
-  let url = "";
-  for (const key2 of pieces) {
-    const values = constants.get(key2);
-    if (values?.length !== 1) throw Error("CDNLive media declaration is ambiguous.");
-    try {
-      const bytes = Uint8Array.from(atob(values[0].replaceAll("-", "+").replaceAll("_", "/")), (c) => c.charCodeAt(0));
-      url += new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-    } catch {
-      throw Error("CDNLive changed its media encoding.");
-    }
-  }
-  if (!cdnLiveMediaUrl(url)) throw Error("CDNLive did not provide its expected signed guest stream.");
-  return url;
-}
-function terminal(value) {
-  for (const key2 of ["next", "next_page", "next_cursor"]) if (value?.[key2] !== void 0 && value[key2] !== null && String(value[key2]).trim() && value[key2] !== "null") throw Error("CDNLive pagination changed; the catalogue is incomplete.");
-}
-async function normalize(row, countries) {
-  const name = String(row.name ?? ""), code = String(row.code ?? "");
-  if (!name.trim() || name.length > 2048 || !cdnLivePlayerUrl(row.url)) throw Error("CDNLive changed a public channel identity.");
-  const u = new URL(row.url);
-  if (u.searchParams.get("name") !== name || u.searchParams.get("code") !== code) throw Error("CDNLive player/channel identities differ.");
-  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(name.toLowerCase() + "\0" + code.toLowerCase())), id = [...new Uint8Array(bytes)].map((n) => n.toString(16).padStart(2, "0")).join("");
-  const explicit = countryCode(code), suffix = countryCode(/\s([A-Z]{2})$/.exec(name)?.[1]), country = Object.hasOwn(countries, explicit) ? explicit : Object.hasOwn(countries, suffix) ? suffix : "";
-  return { id: "cdnlive-" + id, sourceId: id, sourceName: name, sourceCode: code, provider: "cdnlive", providerName: "CDNLive", title: plainText(name), kind: "live", mode: "cdnlive-live", image: safeUrl(row.image) || "", country, categories: ["Live TV"], playerUrl: row.url, official: row.url, online: row.status === "online" ? true : row.status === "offline" ? false : null, sports: [] };
-}
-async function parseCdnLiveCatalog(directory3, sports, { countries = {} } = {}) {
-  if (!Array.isArray(directory3?.channels) || !directory3.channels.length || directory3.total_channels !== directory3.channels.length) throw Error("CDNLive channel totals do not reconcile.");
-  terminal(directory3);
-  const channels = /* @__PURE__ */ new Map();
-  for (const row of directory3.channels) {
-    const item = await normalize(row, countries);
-    if (channels.has(item.id)) throw Error("CDNLive repeated a channel identity.");
-    channels.set(item.id, item);
-  }
-  const root = sports?.["cdn-live-tv"] ?? sports?.["cdnlivetv.tv"];
-  if (!root || typeof root !== "object") throw Error("CDNLive sports directory unavailable.");
-  terminal(sports);
-  terminal(root);
-  const groups = Object.entries(root).filter(([, rows]) => Array.isArray(rows));
-  if (!groups.length) throw Error("CDNLive sports groups are incomplete.");
-  const key2 = (name) => "total_events_" + name.toLowerCase().replaceAll(" ", "_");
-  if (Object.keys(root).some((k) => k.startsWith("total_events_") && !groups.some(([name]) => key2(name) === k))) throw Error("CDNLive omitted a sports group.");
-  let events = 0, references = 0;
-  for (const [name, rows] of groups) {
-    if (root[key2(name)] !== rows.length) throw Error("CDNLive event totals do not reconcile.");
-    events += rows.length;
-    const seen = /* @__PURE__ */ new Set();
-    for (const event of rows) {
-      if (typeof event.gameID !== "string" || !event.gameID || seen.has(event.gameID) || !Array.isArray(event.channels)) throw Error("CDNLive returned inconsistent event metadata.");
-      seen.add(event.gameID);
-      for (const ref of event.channels) {
-        const item = await normalize({ name: ref.channel_name, code: ref.channel_code ?? "", url: ref.url, image: ref.image }, countries), previous = channels.get(item.id), selected = previous ?? item;
-        selected.sports = [.../* @__PURE__ */ new Set([...selected.sports, name])];
-        selected.categories = ["Live TV", ...selected.sports.map((s) => "Sports: " + s)];
-        channels.set(item.id, selected);
-        references++;
-      }
-    }
-  }
-  if (Number.isInteger(root.total_events) && root.total_events !== events) throw Error("CDNLive overall event totals do not reconcile.");
-  return validateCdnLiveLibrary({ schema: 1, provider: "cdnlive", items: [], providerSeries: [], live: [...channels.values()], report: { complete: true, generatedAt: (/* @__PURE__ */ new Date()).toISOString(), source: "Complete normal public free channel directory and every published sports group/reference.", scope: "All published free-plan live channels and sports references. Naive event times are not used as a fabricated program guide. Original signed streams and in-stream advertising are resolved fresh at playback. Source availability can change.", channels: directory3.channels.length, sportsGroups: groups.length, sportsEvents: events, sportsReferences: references, counts: { videos: 0, shows: 0, live: channels.size } } });
-}
-function validateCdnLiveLibrary(value) {
-  if (value?.schema !== 1 || value.provider !== "cdnlive" || value.report?.complete !== true || !Array.isArray(value.live) || !value.live.length || new Set(value.live.map((i) => i.id)).size !== value.live.length || value.live.length !== value.report.counts?.live || value.items?.length !== 0 || value.providerSeries?.length !== 0) throw Error("The complete CDNLive library could not be verified.");
-  for (const i of value.live) {
-    if (i.provider !== "cdnlive" || i.kind !== "live" || i.mode !== "cdnlive-live" || !HASH.test(i.sourceId ?? "") || i.id !== "cdnlive-" + i.sourceId || !i.title || !cdnLivePlayerUrl(i.playerUrl) || i.official !== i.playerUrl || ["url", "cookies", "headers", "token", "sessionId", "streams", "adTag", "license"].some((k) => k in i)) throw Error("CDNLive metadata contains an inconsistent or private playback offer.");
-    const u = new URL(i.playerUrl);
-    if (u.searchParams.get("name") !== i.sourceName || u.searchParams.get("code") !== i.sourceCode) throw Error("CDNLive source ownership changed.");
-  }
-  return value;
-}
-var CdnLiveGuest = class {
-  constructor({ fetcher = globalThis.fetch, countries } = {}) {
-    Object.assign(this, { fetcher, countries });
-  }
-  async request(url, { signal, json = true } = {}) {
-    signal?.throwIfAborted();
-    const r = await this.fetcher(url, { credentials: "omit", redirect: "error", cache: "no-store", signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(3e4)]) : AbortSignal.timeout(3e4) });
-    if (!r.ok) throw Error("CDNLive returned HTTP " + r.status + ". Retry or use its website.");
-    const text3 = await r.text();
-    if (text3.length > (json ? 16e6 : 1048576)) throw Error("CDNLive response is too large to verify.");
-    return json ? JSON.parse(text3) : text3;
-  }
-  async catalog({ signal, force = false } = {}) {
-    if (!force && this.saved && Date.now() - this.saved.at < 6e4) return this.saved.value;
-    const [directory3, sports, countries] = await Promise.all([this.request(CDN_LIVE_CATALOG, { signal }), this.request(CDN_LIVE_SPORTS, { signal }), this.countries ?? this.request(new URL("../data/world-countries.json", import.meta.url), { signal })]);
-    const value = await parseCdnLiveCatalog(directory3, sports, { countries });
-    signal?.throwIfAborted();
-    this.saved = { at: Date.now(), value };
-    return value;
-  }
-  async playback(item, { signal } = {}) {
-    if (item?.provider !== "cdnlive" || item.mode !== "cdnlive-live" || item.id !== "cdnlive-" + item.sourceId || !HASH.test(item.sourceId ?? "")) throw Error("Invalid CDNLive channel.");
-    const catalog = await this.catalog({ signal }), current = catalog.live.find((i) => i.id === item.id);
-    if (!current || current.sourceName !== item.sourceName || current.sourceCode !== item.sourceCode) throw Error("This CDNLive channel is not in the current public guest directory.");
-    const html = await this.request(current.playerUrl, { signal, json: false });
-    return { kind: "hls", live: true, url: parseCdnLiveMedia(html) };
-  }
-};
-var guest5 = new CdnLiveGuest();
-var resolveCdnLive = (item, options) => guest5.playback(item, options);
-
 // web/src/apk-library.mjs
 var uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/;
 function philoId(id, type) {
@@ -2282,7 +2151,7 @@ async function resolvePlayback(item, catalog, { signal, position = 0, continuePl
   if (item.mode === "runtime") return resolveRuntime(item, { signal });
   if (item.mode === "freetv") return resolveFreeTv(item, { signal });
   if (item.provider === "byutv" && item.mode === "apk-publisher") return resolveByu(item, { signal });
-  if (item.mode === "cdnlive-live") return resolveCdnLive(item, { signal });
+  if (item.mode === "cdnlive-live") throw Error("This provider is no longer available.");
   if (item.mode === "apk-publisher") {
     const url = apkPublisherUrl(item);
     if (!url) throw Error("This title has no verified official publisher player link.");

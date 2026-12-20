@@ -45,7 +45,6 @@ Availability depends on region, device and the publisher's current free offer. A
 | Red Bull TV | Continuous sports channels and available live events | Regional films, replays, clips and series |
 | NASA+ | Continuous channel; no mapped programme schedule | Standalone videos and series |
 | Internet Archive | SheepBox-created collection channels | Public-domain / Creative Commons films, classic TV and shorts |
-| CDNLive | Public directory and sports-channel references; native playback with in-stream ads and TV remote controls; browser popup ads omitted; manual external guide mapping; recording unavailable | — |
 | Philo Free | Free channels | Free movies & shows; native playback |
 | FreeTV | Guest regional channels and guide | Free movies & shows; native playback |
 | PBS | — | Free regional episodes, including Popular shows; Passport excluded |
@@ -100,7 +99,7 @@ Android 2.1.0-RC2/build217 adds a separate Retro TV guide with 179 continuously 
 | Runtime | Complete supported US free guest snapshot: 699 movies, 72 playable shows, 2,567 episodes (320 independently free leaves) and 29 live channels. Internal HLS playback preserves original VMAP/SSAI advertising and rechecks guest access/region. Complete paged publisher guide. |
 | Red Bull / PBS KIDS | 12 selected Red Bull films; 60 permitted PBS KIDS homepage videos across 18 shows. These are explicitly scoped selections. |
 | NASA+, NFB, licensed Archive, 30A, Xumo, NewsON, CW, YuppTV and curated World TV | Existing supported direct or official embedded playback. Source availability and browser restrictions apply. |
-| CDNLive and other website entries | Official website links; browser playback integration remains pending. |
+| Other website entries | Official website links; browser playback integration remains pending. |
 
 Philo, BYUtv, Fawesome, Roku, Plex and Pluto open in another tab; return to SheepBox to continue browsing. Publisher pages own advertising, current access and account/region requirements. Other sources use supported direct or permitted embedded players. Saved catalogue counts are dated metadata, not a guarantee that every title is currently playable.
 

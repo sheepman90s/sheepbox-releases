@@ -1,6 +1,6 @@
 {
   "version": "2.0.0-RC7",
-  "revision": "dd485d1634ec",
+  "revision": "636700a6750b",
   "catalogGeneratedAt": "2026-12-20T13:46:25.715Z",
   "titles": 78878,
   "live": 1705,
@@ -78,6 +78,14 @@
     {
       "path": "assets/world-earth.jpg",
       "sha256": "d4dc80a6ef571939d0abe04a9bed3d3d1e6cd63e59514be1c5e43a6b069e6f1e"
+    },
+    {
+      "path": "channel-player.css",
+      "sha256": "3810cc17b9ed3530269005cab495dfc0c90e7ec7db708e4415ea321fd3418ee8"
+    },
+    {
+      "path": "channel-player.html",
+      "sha256": "119aa22ad988cec3c3d23e6fbc830fc70b89bb40b20b16b3ffd226c99d698698"
     },
     {
       "path": "data/apk-library.json",
@@ -1200,6 +1208,10 @@
       "sha256": "33bff82f1f9bac4fcf29a41994cea940aaaa11f70e1e8658e4ac65f151486a2d"
     },
     {
+      "path": "src/channel-player.mjs",
+      "sha256": "9b76bd606bbc55d275d89741fdfcf97d99e3db85e25be2d1f1bd58f2f94bd528"
+    },
+    {
       "path": "src/channel-requests.mjs",
       "sha256": "fdb16797b972319aa2a4c7f200146410d7847172e7d8b6cce567e1a4e214903d"
     },
@@ -1257,7 +1269,7 @@
     },
     {
       "path": "src/providers.mjs",
-      "sha256": "a44d09207d4ff6c514e13b4419c36e5cf60915f153ed6eb1e8715e28acb3aacd"
+      "sha256": "f06404d090ca074f0502a386ef8ee6910fef93d3a85d0987a7ccdf044ccdca34"
     },
     {
       "path": "src/publisher-links.mjs",
@@ -1381,7 +1393,7 @@
     },
     {
       "path": "sw.js",
-      "sha256": "7722597993f61ac307e21d05bd54bf522d21d961bfbb841f7cde37bdfc1e835e"
+      "sha256": "b1f0197f19704f4431d04a719986df9b863149d67014a66d26b5f53a7d3c1b47"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",

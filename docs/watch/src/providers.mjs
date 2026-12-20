@@ -19,7 +19,6 @@ const rows=[
  ['pbs','PBS','https://www.pbs.org/','Free full-length shows and documentaries, including NOVA and FRONTLINE. Approved videos use PBS’s embedded player; others open their official video page.','Films & documentaries','vod','embed'],
  ['freetv','FreeTV','https://www.freetv.com/','The complete audited regional free library. Live channels, movies and episodes play here with the original ads and normal Widevine protection.','International','both','native'],
  ['revry','Revry','https://revry.com/','The complete audited free catalogue. Live and on-demand guest videos play here with the original ads and normal Widevine protection where required.','Films & shows','both','native'],
- ['cdnlive','CDNLive','https://cdn-live.tv/','The existing Android provider; browser playback integration is pending.','Entertainment','live','website'],
  ['pbskids','PBS KIDS','https://pbskids.org/videos/','Publisher-approved PBS KIDS videos and episodes in the official PBS player.','Family','vod','embed'],
  ['popcornflix','Popcornflix','https://popcornflix.com/','Free guest films and series.','Films & shows','vod','website'],
  ['localnow','Local Now','https://localnow.com/','Local news, channels, films and shows.','News & local','both','website'],
