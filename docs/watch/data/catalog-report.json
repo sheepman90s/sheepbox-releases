@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-21T17:15:12.922Z",
+  "generatedAt": "2026-12-22T15:22:32.776Z",
   "sources": {
     "nasaplus": {
       "complete": true,
-      "generatedAt": "2026-12-21T17:06:12.767Z",
-      "titles": 608,
+      "generatedAt": "2026-12-22T15:13:53.887Z",
+      "titles": 609,
       "series": 58,
-      "publisherRows": 608,
+      "publisherRows": 609,
       "scope": "Complete current public NASA+ videos and series taxonomy. Publisher access is checked when you play."
     },
     "archive": {
@@ -34,16 +34,16 @@
       "country": "us",
       "stationDirectoryComplete": true,
       "stations": 278,
-      "live": 226,
-      "latestNewscasts": 265,
+      "live": 210,
+      "latestNewscasts": 267,
       "latestStationsChecked": 278,
       "latestDirectoryComplete": true,
-      "withoutNewscast": 13,
+      "withoutNewscast": 11,
       "unsupportedOffers": 0,
       "failedStationIds": [],
       "selection": "Complete advertised live directory plus fresh-resolving latest-newscast cards only where a current supported guest offer was confirmed. No expiring clip or playback URL is persisted.",
       "complete": true,
-      "generatedAt": "2026-12-21T17:06:31.454Z"
+      "generatedAt": "2026-12-22T15:14:20.492Z"
     },
     "xumo": {
       "source": "Xumo current public website regional live directory",
@@ -52,7 +52,7 @@
       "live": 464,
       "onDemandIncluded": false,
       "advertising": "Fresh publisher SSAI offers and full ad query parameters retained; no client VMAP or tracking URL is supplied by the current live offer.",
-      "generatedAt": "2026-12-21T17:06:31.673Z"
+      "generatedAt": "2026-12-22T15:14:20.873Z"
     },
     "cw": {
       "source": "The CW current public web live directory",
@@ -64,7 +64,7 @@
       "country": "us",
       "countrySource": "The CW US web-service lineup; no per-channel international rights or country override is asserted.",
       "advertising": "Fresh publisher fast_params and all offered SSAI stream queries retained. Preplay, client preroll, subscriber and protected modes are excluded.",
-      "generatedAt": "2026-12-21T17:06:32.317Z"
+      "generatedAt": "2026-12-22T15:14:21.261Z"
     },
     "yupptv": {
       "source": "YuppTV current public free guest guide",
@@ -78,7 +78,7 @@
       "publicRestProtocol": "Authorized public page/content and page/stream endpoints; no encrypted web-envelope configuration is required.",
       "playbackScope": "Directory availability is checked again on play. Region, access, clear-HLS availability and advertising can change.",
       "complete": true,
-      "generatedAt": "2026-12-21T17:06:34.088Z"
+      "generatedAt": "2026-12-22T15:14:24.211Z"
     },
     "worldtv": {
       "name": "World TV — official broadcasters",
@@ -177,7 +177,7 @@
       "allPlaybackOffersChecked": false,
       "countrySource": "No catalogue country is supplied; real publisher guest offers determine current availability without country overrides.",
       "advertising": "Fresh original public VMAP URL and all returned breaks are passed to Google IMA. Only current CPM main-feature HLS offers are accepted.",
-      "generatedAt": "2026-12-21T17:06:25.922Z",
+      "generatedAt": "2026-12-22T15:14:07.469Z",
       "seriesDirectoryComplete": true,
       "providerWideComplete": true,
       "seriesDirectoryRows": 199,
