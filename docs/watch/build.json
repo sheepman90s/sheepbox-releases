@@ -1,9 +1,9 @@
 {
   "version": "2.0.0-RC7",
-  "revision": "74b040bac4d4",
-  "catalogGeneratedAt": "2026-12-22T15:22:32.776Z",
-  "titles": 78903,
-  "live": 1707,
+  "revision": "e89c5817df22",
+  "catalogGeneratedAt": "2026-12-23T15:16:56.117Z",
+  "titles": 78901,
+  "live": 1708,
   "extraLibraries": {
     "pbs": {
       "videos": 12016,
@@ -11,7 +11,7 @@
       "live": 0
     },
     "freetv": {
-      "videos": 8232,
+      "videos": 8234,
       "shows": 336,
       "live": 12
     },
@@ -32,7 +32,7 @@
     }
   },
   "revry": {
-    "videos": 765,
+    "videos": 766,
     "shows": 76,
     "live": 2
   },
@@ -93,11 +93,11 @@
     },
     {
       "path": "data/catalog-report.json",
-      "sha256": "b3f86c0e3e2e77a0c6f3d75bd4780aa4ce73e1587740f22d23e70fb07a53f544"
+      "sha256": "d87d83704a9946195c7253dbe263a4c4967f2fcbe2625005833076aff96bb88f"
     },
     {
       "path": "data/catalog.json",
-      "sha256": "5d9cb2cadb96aa052795ad248b0556fabb624488354f839dafe677b237f24f00"
+      "sha256": "f67abc718222d4f74fed3b771e6df9461a9fd0c61a30e81dcbe31bab340bff7d"
     },
     {
       "path": "data/FAMELACK-LICENSE.txt",
@@ -105,7 +105,7 @@
     },
     {
       "path": "data/freetv.json",
-      "sha256": "4030a8205e3f6f3556ecb2f17fd31ad530db566748712395b7144314c047dd63"
+      "sha256": "b9be77fa5c3cf80940505532812d8032e67ff34630c00777023ad14e65c0bb3a"
     },
     {
       "path": "data/pbs.json",
@@ -113,7 +113,7 @@
     },
     {
       "path": "data/plex.json",
-      "sha256": "af9a621173024e8efe4605e16a69f1077e5b9547e015765d013dca5b66b93ef8"
+      "sha256": "1de84f1e184bebcd0c780e10d67035e5138206b085336bc299d5ad44a43ebcdf"
     },
     {
       "path": "data/pluto.json",
@@ -129,7 +129,7 @@
     },
     {
       "path": "data/revry.json",
-      "sha256": "9875c873817aca271b5209ebaffdc2168f4a154fc4737122985c29578f51e750"
+      "sha256": "852f94418e4541027a4f1cbd2e0cf1a751f0f41fff8789b89b598f5a26becd2d"
     },
     {
       "path": "data/roku/catalog.json",
@@ -1161,7 +1161,7 @@
     },
     {
       "path": "data/runtime.json",
-      "sha256": "e8d029acde51b108bebcfe5a6c3ba143b7f9f0a33c49fc2196b646dc21bea2aa"
+      "sha256": "8b3d98d1e873eea826a423f33851b6a72e3d92bdd1fa58aa236106506fdf4eb5"
     },
     {
       "path": "data/webcams.json",
@@ -1393,7 +1393,7 @@
     },
     {
       "path": "sw.js",
-      "sha256": "e8f07945f2ccd7ccfb2fa2ff4f111392aa62e446ac603a224eed529e20e1c91f"
+      "sha256": "628112e841c3703dfa193b476d10a89107b32a0c5a5cc068bb25be8218ee7e49"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
