@@ -1,9 +1,9 @@
 {
   "version": "2.0.0-RC7",
-  "revision": "101fe11c178c",
-  "catalogGeneratedAt": "2026-12-24T15:10:20.796Z",
-  "titles": 78900,
-  "live": 1710,
+  "revision": "9f6ff1d58b3c",
+  "catalogGeneratedAt": "2026-12-25T15:09:18.704Z",
+  "titles": 78898,
+  "live": 1704,
   "extraLibraries": {
     "pbs": {
       "videos": 12016,
@@ -11,8 +11,8 @@
       "live": 0
     },
     "freetv": {
-      "videos": 8185,
-      "shows": 335,
+      "videos": 8075,
+      "shows": 334,
       "live": 12
     },
     "runtime": {
@@ -93,11 +93,11 @@
     },
     {
       "path": "data/catalog-report.json",
-      "sha256": "483483b5fdb9b400657205acacc6f435cd501669eb2f9c59d6d00aef23743f89"
+      "sha256": "5c2512ac78782b17d19f1cdcf635afe4a262b855e71186a78f29e2b29007cb18"
     },
     {
       "path": "data/catalog.json",
-      "sha256": "243544131c430cc91095c9f57da0f65383e4419bc730c6127df0740c5dd898b9"
+      "sha256": "d6902316ea443280a018639d3e3f5c596689eab4485d6143d5801336ba2d3dcc"
     },
     {
       "path": "data/FAMELACK-LICENSE.txt",
@@ -105,7 +105,7 @@
     },
     {
       "path": "data/freetv.json",
-      "sha256": "160ba653ec5c534496156194d6267fe82c0c2a72dcc5eb6f150e1ccc89dd924f"
+      "sha256": "560d891185bec90595ba5b91f9b7d877a615a1bcf2f79386ef64d0aef550e12d"
     },
     {
       "path": "data/pbs.json",
@@ -129,7 +129,7 @@
     },
     {
       "path": "data/revry.json",
-      "sha256": "60d4b606cb37c24ebdc9887ae4a9fdcd4da700eb2718236cb278e5f9f7814098"
+      "sha256": "3145da67443bf4cd6f1c789b894cc304d76b9cf57ebdfc57f4ae7ceaf57b2c7d"
     },
     {
       "path": "data/roku/catalog.json",
@@ -1161,7 +1161,7 @@
     },
     {
       "path": "data/runtime.json",
-      "sha256": "0c924413fb7fbac20a37d2a4e6ae1c09daf5f41f0490472bf80d7a7a01a3f62c"
+      "sha256": "251a393872fe6a85ceb2d79c9ba05124f226d3648e88dd777ed6e2faa30b2f3f"
     },
     {
       "path": "data/webcams.json",
@@ -1393,7 +1393,7 @@
     },
     {
       "path": "sw.js",
-      "sha256": "338fd0128237d3c37b00d4d8dcfba5d04f545fc11a6f83d232da9efe3dff21d9"
+      "sha256": "cfb7b39abdb264f8398ec81409c1caca6c5c6ae06509f570fd19b616c9b476e8"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
