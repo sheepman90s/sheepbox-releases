@@ -111,4 +111,4 @@ Daily automated metadata refreshes cover PBS, FreeTV, Runtime, Revry, NASA+, Fil
 
 Text watch parties synchronize NASA+ on-demand videos, including matching Android rooms. Start from a NASA+ video or choose Watch party to join. Each viewer plays their own stream; the host can transfer control, hide chat or close the room. Chat is text only, with no microphone. Room credentials stay in memory. BYUtv/NFB browser players do not currently have verified sync controls, so those parties remain Android-only.
 
-Provider additions are paused while we maintain and improve 2.0. See the [roadmap](ROADMAP.md) or [report a problem](https://github.com/sheepman90s/sheepbox-releases/issues).
+See the [roadmap](ROADMAP.md) or [report a problem](https://github.com/sheepman90s/sheepbox-releases/issues).
