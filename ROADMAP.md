@@ -1,6 +1,6 @@
 # SheepBox roadmap
 
-[SheepBox 3.0.1](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v3.0.1) is available for Android TV and Google TV. [SheepBox Web](https://watch.sheepbox.tv/watch/) remains on 3.0.0. [Earlier versions](https://github.com/sheepman90s/sheepbox-releases/releases)
+[SheepBox 3.0.2](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v3.0.2) is available for Android TV and Google TV. [SheepBox Web](https://watch.sheepbox.tv/watch/) remains on 3.0.0. [Earlier versions](https://github.com/sheepman90s/sheepbox-releases/releases)
 
 ## Current focus
 
