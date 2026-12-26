@@ -1,20 +1,21 @@
 # Supported providers
 
-This table describes **[2.0.0 stable](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.0.0)**, including the providers introduced during 2.0 testing. Install or update normally; test-version opt-in is not required.
+These are selected sources in [SheepBox 3.0.0](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v3.0.0).
 
 Availability depends on region, device and the publisher's current free offer. A supported provider does not guarantee every channel, title or playback feature.
 
-## Android 2.0 stable
+## Android TV and Google TV
 
 | Provider | Live TV | On Demand |
 |---|---|---|
 | IPTV-org | Free-to-air lists by country and genre | — |
-| Pluto TV | Yes | Movies & shows |
+| Famelack | Regional broadcasts by country | — |
+| Pluto TV | International channels by country | Movies & shows |
 | Samsung TV Plus | Yes | — |
 | LG Channels | Yes | — |
 | Plex | Yes | Movies & shows |
 | Roku Channel | Yes | Movies & shows |
-| Tubi | Yes | Movies & shows |
+| Tubi | 192 US channels at release, including PGA TOUR | Movies & shows |
 | Xumo | Yes | Movies & shows |
 | Sling Freestream | Yes | Free movies & shows |
 | YuppTV Free | Free lineup | — |
@@ -44,16 +45,19 @@ Availability depends on region, device and the publisher's current free offer. A
 | DOCUMENTARY+ | Supported guest lineup and guide | Free movies and eligible episodes |
 | Red Bull TV | Continuous sports channels and available live events | Regional films, replays, clips and series |
 | NASA+ | Continuous channel; no mapped programme schedule | Standalone videos and series |
-| Internet Archive | SheepBox-created collection channels | Public-domain / Creative Commons films, classic TV and shorts |
+| Internet Archive | SheepBox Classics and recorded Retro TV channels | Public-domain / Creative Commons films, classic TV and shorts |
+| YouTube | — | Search, movies and TV episodes on official players |
+| Mainframe Studios | — | Studio videos and extras |
+| Power Rangers Official | — | Selected episodes |
+| PWHL | — | Condensed hockey replays |
+| Movie Central | — | Films on the official YouTube channel |
 | Philo Free | Free channels | Free movies & shows; native playback |
 | FreeTV | Guest regional channels and guide | Free movies & shows; native playback |
 | PBS | — | Free regional episodes, including Popular shows; Passport excluded |
 | Revry | Two guest channels and guide | Free movies, shows, episodes and clips; premium offers excluded |
 | BYUtv | — | Audited US/English guest videos; live, account-gated, future-only and BYUradio offers excluded |
 
-2.0 stable includes the World View `Channel Up/Down: zoom in/out` hint before and during globe selection. It retains native CDNLive playback and enables new EPG presets once when capacity is available, including Ukraine after the old 25-source cap. Later opt-outs and custom-feed priority are retained. It includes watched/unwatched controls for movies, complete series and episodes, and 30 guide slots with clear capacity feedback. Samsung expands to its available worldwide lineup while preserving US identities. LG regional sources may be unreachable; the US cache/fallback is retained and incomplete regions are reported. EPGTalk uses user-entered compressed custom guide links, local caching and a 12-hour refresh limit under its [published conditions](https://github.com/acidjesuz/EPGTalk#disclaimer--terms-of-use).
-
-Record by name supports guide title/description keywords and updates as listings arrive. Record by name covers loaded guide airings and supported saved On Demand titles; watch-party chat uses a smaller panel beside the video. On Demand recording uses Pluto, Internet Archive and eligible unprotected Tubi titles through their normal players. Other providers' recording restrictions are unchanged. It retains cache cleanup, provider status, BYUtv/NASA+/NFB text parties, screensaver and webcam/guide fixes, and earlier startup, World View, PBS, Philo and device improvements. BYUtv's dated US/English audit covers 8,581 guest videos in 150 show groups and 145 movie/standalone entries. Catalogues and access can change after an audit.
+Record by name searches guide titles and descriptions as listings arrive. Record from the guide or choose a supported saved On Demand title. CDNLive has been retired. Channels available from other providers remain in their lineups.
 
 ## Browsing and playback limitations
 
@@ -68,28 +72,26 @@ Record by name supports guide title/description keywords and updates as listings
 
 The Famelack webcam directory supports country browsing, search and favorites. Cameras use YouTube's official player and may be offline or disallow embedding. World View combines country-based camera and live-TV browsing. Required map and directory credits remain with the distributed data.
 
-## RC5 Retro TV test release
+World View brings Famelack, IPTV-org and regional TV together. Choose Radio for more than 26,000 stations. A station may have multiple feeds. SheepBox tries another feed when available.
 
-Android 2.1.0-RC5/build 220 includes the reference's179 public media/weather sources with independent SheepBox names and source credits, plus Knight Rider 180. Available source guides and the saved Knight Rider queue cover 12h. Retro TV has loading/error/Retry/Home states and animated SheepBox house bumpers/donation cards. Original programme files, paid spots and publisher advertising remain. Android's16 Pluto music feeds are retained. Turbo Pursuit 45 remains alongside Knight Rider 180. Current source/region/DRM checks still apply; the weather forecast API remains unavailable. [Install and test RC5](RELEASE_2_1_0_RC5.md). The earlier sections below describe their original release snapshots; the published Web RC7 is unchanged by this Android release.
+## Retro TV and Retro Video Store
 
-## RC3 Knight Rider channel 180
+Retro TV builds its recorded schedule on the device. [Channel source credits](RETRO_CHANNEL_SOURCES.csv) and provider notices are available in the guide. Channels 209 and 210 feature The Benny Hill Show and The Honeymooners.
 
-Android 2.1.0-RC3/build 218 adds Knight Rider full episodes as Retro TV channel 180, with a shuffled rotation and automatic refill. It uses the existing Roku native player, advertising, DRM and current enabled free episodes. A VPN or proxy may prevent Roku playback. The original 179 Archive stations retain their shared schedules. Web RC7 remains 179 because Roku does not currently support embedding its player. [RC3 release details](RELEASE_2_1_0_RC3.md).
+The Retro Video Store lists 660 movies and series. Playback depends on the available sources. For matching titles, SheepBox tries Internet Archive and Plex before VixSrc. Some titles have an alternate player. The provider may show ads or restrict playback by region.
 
-## RC2 Retro TV and channel requests
+<a id="web-preview"></a>
 
-Android 2.1.0-RC2/build217 adds a separate Retro TV guide with 179 continuously scheduled stations curated from 5,307 Internet Archive file-programs. The same lineup is in Web RC7. This is an incomplete source preview, with 31 unverified records excluded; historical news/weather recordings are labelled. Request a channel in the guide or Android Settings. [Release details and testing limits](RELEASE_2_1_0_RC2.md). The stable provider table above still describes 2.0.0.
+## SheepBox Web 3.0
 
-## Web preview
-
-[SheepBox Web RC7](https://sheepman90s.github.io/sheepbox-releases/watch/) has its own browser-compatible catalogue. RC7 release snapshot: 78,527 top-level On Demand entries, 1,687 live listings, 3,892 webcams and a 46-entry provider directory. On Demand totals include show cards; imported episodes are available inside their shows and through search. A directory entry does not necessarily have an integrated player.
+[Open the web player](https://watch.sheepbox.tv/watch/). Android and the web use the same Pluto TV channel sources. Tubi has a smaller lineup in the browser. The following catalog counts are snapshots and can change as providers refresh their listings.
 
 | Provider | Web coverage and playback |
 |---|---|
 | Philo Free | Complete audited free VOD snapshot: 2,202 movies, 897 shows and 11,680 episodes, plus 159 free live channels. Opens official Philo players. Current replays, free access and region can change. |
 | BYUtv | Complete audited free US/English snapshot: 145 standalone entries and 150 shows; 8,581 playable videos including episodes/extras. Opens BYUtv's official player. Live, gated and future-only offers are excluded. |
-| Roku | 3,308 free movies and 2,953 parent-free show cards from the supported browse graph; not a verified whole-service total. Episodes and playback use the official Roku player. |
-| Plex | Complete supported free movie/show roots and all 78 genre directories: 30,965 movies and 2,840 shows. Every opened show loads all currently available seasons and free episodes before displaying and caching the full list. Search includes roots and episodes from opened shows. Opens the official Plex player; live TV is not integrated. |
+| Roku | 3,308 free movies and 2,953 parent-free show cards from the supported browse graph; not a verified whole-service total. Supported titles play inside SheepBox. Some use the Roku player. |
+| Plex | Complete supported free movie/show roots and all 78 genre directories: 30,965 movies and 2,840 shows. Every opened show loads all currently available seasons and free episodes before displaying and caching the full list. Search includes roots and episodes from opened shows. Supported titles play inside SheepBox. Other titles open the Plex player. |
 | Pluto TV | Audited supported US category graph, reconciled with current capped website indexes: 16,050 movies, 4,231 shows and 445 explicitly free live channels. Every discovered movie/show destination was checked; stale routes and locked offers are excluded. No whole-service or episode-level completeness claim. Pluto owns episode selection and playback. |
 | Fawesome | 160 films from its complete saved This Week shelf, not the whole library. Opens official movie pages. |
 | Filmzie | Complete supported public movie/series directories: 4,414 movies, 199 shows, 264 seasons and 2,221 eligible episodes. Fresh free CPM access and original advertising are checked at playback; disabled/unavailable episodes are excluded. |
@@ -101,9 +103,9 @@ Android 2.1.0-RC2/build217 adds a separate Retro TV guide with 179 continuously 
 | NASA+, NFB, licensed Archive, 30A, Xumo, NewsON, CW, YuppTV and curated World TV | Existing supported direct or official embedded playback. Source availability and browser restrictions apply. |
 | Other website entries | Official website links; browser playback integration remains pending. |
 
-Philo, BYUtv, Fawesome, Roku, Plex and Pluto open in another tab; return to SheepBox to continue browsing. Publisher pages own advertising, current access and account/region requirements. Other sources use supported direct or permitted embedded players. Saved catalogue counts are dated metadata, not a guarantee that every title is currently playable.
+Supported Roku and Plex titles play inside SheepBox. Pluto TV and Fawesome movies open their own players. Some titles require a compatible browser or a provider account. Provider ads, region rules and access requirements apply.
 
-Web RC7 includes watched/unwatched filters, complete loaded-series marks, backup merge, scoped cache clearing, provider status, hide/restore, Continue watching, four color palettes and supported next episodes. Original advertising may require Play. New episodes start unwatched and watch parties keep the current title. The time-grid guide covers CW, Revry, FreeTV, Runtime and Xumo. It includes local times, day/time controls, programme details, list view and search across loaded schedules; Xumo loads every channel page for the displayed window up to seven days ahead. SheepBox Classics remains a separate labelled collection schedule. Recording/DVR and automatic browser/Android library sync remain unavailable. Saved libraries browse offline; video needs a connection.
+Browser recording works on supported streams. Keep the Retro TV tab open on the same channel until recording finishes. Pair a profile to sync shelves and personal channels across devices. Browser favorites and history stay separate. Watch parties on the web support NASA+ on-demand videos with text chat.
 
 Daily automated metadata refreshes cover PBS, FreeTV, Runtime, Revry, NASA+, Filmzie, NewsON, Xumo, CW, YuppTV, Plex and Pluto. Complete traversal and ownership/region checks run before publication; failed exports retain the saved library. Other snapshots keep their original dates. Current counts and individual dates appear in the app. See [maintenance scope](maintenance/README.md).
 

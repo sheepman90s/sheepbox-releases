@@ -2,29 +2,39 @@
 
 <img src="assets/sheepbox-banner.png" alt="SheepBox popcorn sheep mascot" width="640" />
 
-# SheepBox TV and VOD
+# SheepBox TV & Media Center
 
-**Free live TV, movies and shows. One app, one remote.**
+**Free live TV, movies, music and game nights on Android TV, Google TV and the web.**
 
-[Website](https://sheepman90s.github.io/sheepbox-releases/) · [SheepBox Web](https://watch.sheepbox.tv/) · [Providers](PROVIDERS.md) · [Roadmap](ROADMAP.md) · [Report a problem](https://github.com/sheepman90s/sheepbox-releases/issues/new?template=bug_report.yml) · [Request a channel](https://github.com/sheepman90s/sheepbox-releases/issues/new?template=channel_request.yml) · [Request a feature](https://github.com/sheepman90s/sheepbox-releases/issues/new?template=feature_request.yml)
+[Website](https://sheepman90s.github.io/sheepbox-releases/) · [SheepBox Web](https://watch.sheepbox.tv/watch/) · [Providers](PROVIDERS.md) · [Roadmap](ROADMAP.md) · [Report a problem](https://github.com/sheepman90s/sheepbox-releases/issues/new?template=bug_report.yml) · [Request a channel](https://github.com/sheepman90s/sheepbox-releases/issues/new?template=channel_request.yml) · [Request a feature](https://github.com/sheepman90s/sheepbox-releases/issues/new?template=feature_request.yml)
 
 </div>
 
-SheepBox brings free streaming services together in an Android TV and Google TV app with shared browsing, search, favorites and remote controls.
+Browse live channels, search by title, set up your own shelves or pick a game from Home. [See what’s new in 3.0](https://sheepman90s.github.io/sheepbox-releases/#new-in-300).
 
 ## Download
 
 | Version | Download | Details |
 |---|---|---|
-| **2.3.7 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v2.3.7) |
+| **3.0.0 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v3.0.0) |
 
-[Versioned 2.3.7 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.3.7/sheepbox-tv-vod-2.3.7-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v2.3.7/sheepbox-tv-vod-2.3.7-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
+[Versioned 3.0.0 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v3.0.0/sheepbox-tv-vod-3.0.0-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v3.0.0/sheepbox-tv-vod-3.0.0-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
 
-**2.3.7 / Android build 285** is available through the standard update channel. Install over your existing SheepBox app to keep your settings and library.
+**3.0.0 / Android build 297** is available through the standard update channel. Install over your existing SheepBox app to keep your settings and library.
 
 Requires Android 6.0 or later. Install updates over the existing app to retain settings, favorites and history.
 
-## New in 2.3.7
+## New in 3.0.0
+
+- Browse 660 movies and series on the Retro Video Store’s VHS shelves. Search by title or year, pick a decade or holiday collection, and switch feeds when a second player is available.
+- Explore World View on an interactive globe with regional TV, webcams and more than 26,000 radio stations. Keep listening as you browse.
+- Play 13 board games with the remote. Take on the computer or pass the remote in supported games. SheepBox saves your place on this device.
+- Tune to Retro TV channels 209 and 210 for Benny and the Jests and And Away We Go... Hold OK to watch full screen. Press Info or move right past the last program or control to scroll through the forecast and program details.
+- Find international Pluto TV channels by country, browse Famelack stations and see larger logos and Now and Next in Live TV Complete. The US Tubi lineup on Android TV includes PGA TOUR.
+- Browse music videos and Christmas favorites by thumbnail. Open newspapers full screen and press Up at the top of a page to bring back the controls.
+- Look for SheepBox TV & Media Center, a three-second opening title and three new sheep animations as you load a show or game.
+
+## Previous release 2.3.7
 
 - Removed CDNLive from Android TV and the web app after repeated stream failures. You can still find channels carried independently by other providers in their own lineups.
 - On the web, open Live TV → IPTV-org for channels including BBC One, Das Erste and CBS Sports Golazo Network. Find beIN SPORTS XTRA under Xumo Play.
@@ -113,12 +123,12 @@ Requires Android 6.0 or later. Install updates over the existing app to retain s
 
 ## Install and update
 
-1. Download the [stable APK](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) to your TV or streaming device.
+1. Enter **5179599** in Downloader or download the [stable APK](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) to your TV or streaming device.
 2. In Android settings, allow your chosen downloader or file manager to install apps.
 3. Open the APK and follow Android's installation prompts.
 4. Start SheepBox. On Demand catalogues load when first opened and use saved metadata caches on later visits.
 
-For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 2.3.7 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
+For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 3.0.0 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
 
 Signing certificate SHA-256: `a8ee97fd44e560a1b2921ce87e73a9e76b22a336de1bfc0f5723d846b693acff`
 
@@ -131,36 +141,21 @@ Signing certificate SHA-256: `a8ee97fd44e560a1b2921ce87e73a9e76b22a336de1bfc0f57
 - Recording and scheduled DVR for supported streams, with local or USB storage.
 - Personal backups, hidden items, private in-app problem reports and optional device optimization.
 - TV remote navigation and captions where the provider and player support them.
-- 2.0 stable: World View explains `Channel Up/Down: zoom in/out` before and during globe selection; mark movies, series and episodes watched/unwatched; play CDNLive in the native player and browse Samsung's worldwide lineup. New guide presets enable automatically when a slot is free, with later opt-outs remembered. Includes 30 guide sources and recording keyword searches as listings arrive. LG regional sources may be unavailable; existing US channels are retained.
-- Watch-party chat uses a smaller panel beside the video, restoring the previous video size and focus when closed. Native support remains BYUtv, NASA+ and NFB on demand.
-- Includes cache cleanup, provider status and the earlier 2.0 fixes.
+- Mark movies, series and episodes watched or unwatched. Use provider status and cache cleanup in Settings.
+- On Android, watch-party chat runs next to supported BYUtv, NASA+ and NFB videos. On the web, host or join a NASA+ room using a code.
 
 <p align="center">
-  <img src="docs/screenshot-home-rc12.png" alt="SheepBox Home with navigation beside the sheep mascot" width="49%" />
-  <img src="docs/screenshot-catalogue-rc14.png" alt="SheepBox On Demand categories and title artwork" width="49%" />
+  <img src="docs/video-store-300-web.jpg" alt="Retro Video Store VHS jackets and playback choices" width="49%" />
+  <img src="docs/board-games-300-web.jpg" alt="Board Games showing the 13 games and player counts" width="49%" />
 </p>
 
-Screenshots are from the 1.9.0 release-candidate series. See [supported providers and limitations](PROVIDERS.md) for current Android and browser coverage.
+## SheepBox Web
 
-## Web preview
+[Open SheepBox Web](https://watch.sheepbox.tv/watch/) on your computer, tablet or phone. Use the guide to find a live show, [spin the globe](https://watch.sheepbox.tv/watch/#world) or [browse the VHS shelves](https://watch.sheepbox.tv/watch/#retro/video-store). Reload when prompted to update the web app.
 
-Retro TV provides a separate **189-station continuous guide** with channel numbers, categories, full-screen playback and **Request a channel**. [Release notes and limitations](RELEASE_2_1_0_RC2.md).
+In a compatible browser, choose Record on a supported stream. Keep the tab open on the same Retro TV channel while recording. Profile sync shares shelves and personal channels. Browser favorites and viewing history stay separate. Use Settings to back up your library.
 
-[Open SheepBox Web](https://watch.sheepbox.tv/) in a desktop or mobile browser. The 2.3.7 web catalog includes 270,274 On Demand entries and 3,884 Live TV listings. PBS adds 12,012 free full-length videos across 307 shows, including NOVA and FRONTLINE. FreeTV adds 679 films, 7,691 episodes, 345 playable shows and 12 live channels. Revry and FreeTV protected videos play inside SheepBox using normal browser Widevine and the publisher's original advertising. Protected playback needs a compatible browser; the publisher link remains available.
-
-Plex adds 30,965 movies and 2,840 shows from its complete supported free root and genre directories. Opening a show loads all available seasons and free episodes before displaying the list, then caches it. Search covers movie/show titles and episodes from opened shows.
-
-Pluto adds 16,050 movies, 4,231 shows and 445 free live channels from its fully paged supported US categories, current website indexes and live directory. Every discovered movie/show destination was checked; unavailable and locked offers are excluded. These sources do not prove a whole-service total. Pluto provides episode selection in its official player.
-
-Runtime adds 699 free movies, 72 playable shows, 2,567 episodes and 29 live channels with internal HLS playback and original advertising.
-
-Daily automated refreshes cover PBS, FreeTV, Runtime, Revry, NASA+, Filmzie, NewsON, Xumo, CW, YuppTV, Plex and Pluto. Incomplete or inconsistent updates retain the working library. Other snapshots keep their own dates; see Provider Status for checked dates.
-
-Use watched/unwatched controls, favorites, Continue watching, browser backups, hide/restore, four color palettes, cache clearing and provider status. Supported episodes can continue to the next episode; original advertising may require Play. The time-grid guide covers CW, Revry, FreeTV, Runtime and Xumo, with day/time controls, programme details, list view and search across loaded schedules. SheepBox Classics has separate labelled collection schedules. World View keeps keyboard globe selection and zoom.
-
-Start a text watch party from a NASA+ on-demand video's player, or choose Watch party to join an invitation. The host controls playback, chat sits beside a smaller video, and each viewer streams independently. Matching NASA+ rooms work with the Android app. BYUtv/NFB parties remain Android-only; no microphone or voice chat is used.
-
-Browser support differs from Android. PBS-approved videos use its official embedded player; other free PBS videos open their exact official page. Philo, BYUtv, Fawesome, Roku, Plex and Pluto open official players in a new tab; return to SheepBox to continue browsing. Some other entries are website links or explicitly partial selections. Saved metadata supports offline browsing; watching and parties need a connection. Recording/DVR and automatic Android library sync remain unavailable. See [web provider coverage](PROVIDERS.md#web-preview) for counts and limits. Publisher access, advertising and region restrictions remain in force.
+Some titles open a publisher’s player. [Check provider coverage and limitations](PROVIDERS.md#web-preview) for differences between Android and the browser. Streaming requires an internet connection.
 
 ## Availability and support
 
@@ -168,7 +163,7 @@ SheepBox is independent and is not affiliated with its listed providers. It host
 
 Catalogues change, some services return incomplete results, and a **+** beside a count means the loaded catalogue is incomplete. Captions, recording, resume and autoplay depend on the source. Some streams may be unavailable or temporarily fail; retry or refresh the provider before [reporting a problem](https://github.com/sheepman90s/sheepbox-releases/issues). Include the app version, device model, provider and title, without account details or private playback links.
 
-Provider additions are paused while we maintain and improve 2.0. See the [roadmap](ROADMAP.md) for planned work.
+See the [roadmap](ROADMAP.md) for planned work.
 
 Use [Bug report or Feature request](https://github.com/sheepman90s/sheepbox-releases/issues/new/choose) to submit public feedback. Feature requests receive the **enhancement** label so suggestions can be tracked and discussed separately from bugs. Keep private details in the app's private reporting flow.
 
