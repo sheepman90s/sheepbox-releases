@@ -16,11 +16,11 @@ Browse live channels, search by title, set up your own shelves or pick a game fr
 
 | Version | Download | Details |
 |---|---|---|
-| **3.0.2 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v3.0.2) |
+| **3.0.3 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v3.0.3) |
 
-[Versioned 3.0.2 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v3.0.2/sheepbox-tv-vod-3.0.2-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v3.0.2/sheepbox-tv-vod-3.0.2-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
+[Versioned 3.0.3 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v3.0.3/sheepbox-tv-vod-3.0.3-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v3.0.3/sheepbox-tv-vod-3.0.3-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
 
-**Android 3.0.2 (build 299)** keeps slow-loading movies open and automatically tries an available backup when a feed fails. Select **Other feeds** on the title page to choose a backup yourself. [SheepBox Web](https://watch.sheepbox.tv/watch/) remains on 3.0.0.
+**Android 3.0.3 (build 302)** starts loading a movie as the cassette goes in. Press **OK** on a tape to play a movie or browse episodes. Press **Right** for details and other feeds. The top menu hides during playback. Press **Up** to bring it back or **Back** to return to the shelf. [SheepBox Web](https://watch.sheepbox.tv/watch/) remains on 3.0.0.
 
 Requires Android 6.0 or later. Install updates over the existing app to retain settings, favorites and history.
 
@@ -128,7 +128,7 @@ Requires Android 6.0 or later. Install updates over the existing app to retain s
 3. Open the APK and follow Android's installation prompts.
 4. Start SheepBox. On Demand catalogues load when first opened and use saved metadata caches on later visits.
 
-For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 3.0.2 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
+For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 3.0.3 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
 
 Signing certificate SHA-256: `a8ee97fd44e560a1b2921ce87e73a9e76b22a336de1bfc0f5723d846b693acff`
 
