@@ -16,11 +16,11 @@ Browse live channels, search by title, set up your own shelves or pick a game fr
 
 | Version | Download | Details |
 |---|---|---|
-| **3.0.0 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v3.0.0) |
+| **3.0.1 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v3.0.1) |
 
-[Versioned 3.0.0 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v3.0.0/sheepbox-tv-vod-3.0.0-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v3.0.0/sheepbox-tv-vod-3.0.0-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
+[Versioned 3.0.1 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v3.0.1/sheepbox-tv-vod-3.0.1-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v3.0.1/sheepbox-tv-vod-3.0.1-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
 
-**3.0.0 / Android build 297** is available through the standard update channel. Install over your existing SheepBox app to keep your settings and library.
+**Android 3.0.1 (build 298)** fixes Retro Video Store playback and Back navigation. [SheepBox Web](https://watch.sheepbox.tv/watch/) remains on 3.0.0.
 
 Requires Android 6.0 or later. Install updates over the existing app to retain settings, favorites and history.
 
@@ -128,7 +128,7 @@ Requires Android 6.0 or later. Install updates over the existing app to retain s
 3. Open the APK and follow Android's installation prompts.
 4. Start SheepBox. On Demand catalogues load when first opened and use saved metadata caches on later visits.
 
-For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 3.0.0 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
+For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 3.0.1 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
 
 Signing certificate SHA-256: `a8ee97fd44e560a1b2921ce87e73a9e76b22a336de1bfc0f5723d846b693acff`
 

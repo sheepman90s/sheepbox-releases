@@ -1,6 +1,6 @@
 # Supported providers
 
-These are selected sources in [SheepBox 3.0.0](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v3.0.0).
+These are selected sources in [SheepBox for Android TV 3.0.1](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v3.0.1) and [SheepBox Web 3.0.0](https://watch.sheepbox.tv/watch/).
 
 Availability depends on region, device and the publisher's current free offer. A supported provider does not guarantee every channel, title or playback feature.
 
