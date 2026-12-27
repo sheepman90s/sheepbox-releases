@@ -1,9 +1,9 @@
 {
   "version": "2.0.0-RC7",
-  "revision": "bbe908452700",
-  "catalogGeneratedAt": "2026-12-26T14:30:31.410Z",
-  "titles": 77985,
-  "live": 1709,
+  "revision": "599ad654915e",
+  "catalogGeneratedAt": "2026-12-27T14:54:46.386Z",
+  "titles": 78890,
+  "live": 1703,
   "extraLibraries": {
     "pbs": {
       "videos": 12016,
@@ -93,11 +93,11 @@
     },
     {
       "path": "data/catalog-report.json",
-      "sha256": "4e48aa6d39c4248b3e620fe23e87399135ced9583b14585b4756cb5ac6e13183"
+      "sha256": "42502873c20368c13d4b6a2873ea326439613ca19ec8fecb4f44f51d992cf709"
     },
     {
       "path": "data/catalog.json",
-      "sha256": "eca03bfe7c6fc8ed245593b8f904ed463b3d895b8fa59913ced81c73f7454063"
+      "sha256": "42864fb5e263c756c7c2c79597a775074818e5f29468019ef6b87f1c0b8daa10"
     },
     {
       "path": "data/FAMELACK-LICENSE.txt",
@@ -105,7 +105,7 @@
     },
     {
       "path": "data/freetv.json",
-      "sha256": "f7500b8f1188df68503e372ed76a42153496366e115c4d0e183c7b758d7cf84f"
+      "sha256": "14ad82c3c26d5dc8fd079f8a2a404eabacf24bf453dcc00c4c43108c415ff87e"
     },
     {
       "path": "data/pbs.json",
@@ -129,7 +129,7 @@
     },
     {
       "path": "data/revry.json",
-      "sha256": "8a8d424bc66f3d62fdf0c029a2902db1ee15249d7c847d53dab2b54969acf81d"
+      "sha256": "6cdd0c9363edefd43dcc09fca2c10c18810f636b9cfcfb5bb4f439c06762a950"
     },
     {
       "path": "data/roku/catalog.json",
@@ -1161,7 +1161,7 @@
     },
     {
       "path": "data/runtime.json",
-      "sha256": "53f899b8aa1474f5746a2a7b453086c12b4c741945ace29208fdde8c43b81727"
+      "sha256": "8442e11618d095d5d7ebdc44bb64d9a4fa7d792b58010878705507319ca9e8c7"
     },
     {
       "path": "data/webcams.json",
@@ -1393,7 +1393,7 @@
     },
     {
       "path": "sw.js",
-      "sha256": "8fe73404e3a8499cf146c56a5eec21cbf8a4cf6d0a05889c156fb2a14bf05c01"
+      "sha256": "206d20d569c55a4a48181ca9e3012a5cd4b46ade6b9beb065c5d7da9b51d6a05"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
