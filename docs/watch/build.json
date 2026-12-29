@@ -1,9 +1,9 @@
 {
   "version": "2.0.0-RC7",
-  "revision": "0c7114512a20",
-  "catalogGeneratedAt": "2026-12-28T18:09:41.727Z",
-  "titles": 78896,
-  "live": 1714,
+  "revision": "7c90bd9de3de",
+  "catalogGeneratedAt": "2026-12-29T16:06:58.610Z",
+  "titles": 78898,
+  "live": 1700,
   "extraLibraries": {
     "pbs": {
       "videos": 12016,
@@ -11,8 +11,8 @@
       "live": 0
     },
     "freetv": {
-      "videos": 8027,
-      "shows": 334,
+      "videos": 8000,
+      "shows": 333,
       "live": 12
     },
     "runtime": {
@@ -32,7 +32,7 @@
     }
   },
   "revry": {
-    "videos": 766,
+    "videos": 767,
     "shows": 76,
     "live": 2
   },
@@ -93,11 +93,11 @@
     },
     {
       "path": "data/catalog-report.json",
-      "sha256": "0b2fafd6aa088147c9706f1666851cb9e7c1ff4f523aa3dda894287fffa59724"
+      "sha256": "959c50f966370db9f1f994cbc817fc34668a12c594d6cadeb240f1b49c699852"
     },
     {
       "path": "data/catalog.json",
-      "sha256": "4658e8ff8eed7661cf741b1150692200d6ac3a31bf06d19ffe732ee63d4bc195"
+      "sha256": "0e278c933bf3dd4bea64e227086b158281fab3beed3fa740812de2cf505cea68"
     },
     {
       "path": "data/FAMELACK-LICENSE.txt",
@@ -105,7 +105,7 @@
     },
     {
       "path": "data/freetv.json",
-      "sha256": "10ca438b3a2cb7c6b938115acf15294083a0b99d47ebd7f8fd814617590f3f0e"
+      "sha256": "16022d020f22370faa3a0de7103e76f1f61628ef0a41a3b40683f4b3674e900e"
     },
     {
       "path": "data/pbs.json",
@@ -129,7 +129,7 @@
     },
     {
       "path": "data/revry.json",
-      "sha256": "b16cc0140c7becb0e7a779a2cb2cad2c71a9ed8ea009b9c84619b8f4e2b816f2"
+      "sha256": "68f4567af774ba2d3b64826f0f858621b5af750892009735cbd73100260a05af"
     },
     {
       "path": "data/roku/catalog.json",
@@ -1161,7 +1161,7 @@
     },
     {
       "path": "data/runtime.json",
-      "sha256": "620351f8ea44baebe59a3fa60370c57e7bb041c594a59c0c7c68a3321fc78417"
+      "sha256": "35a02aa1e80a1d0234c42c4661cdcd1edc3cec8de3ae8d53361b5379397322d6"
     },
     {
       "path": "data/webcams.json",
@@ -1393,7 +1393,7 @@
     },
     {
       "path": "sw.js",
-      "sha256": "6cd85446dddbc13212363e41a4ddc572a1221b6635ad7fe53284ce8eff5dd0e7"
+      "sha256": "300ce62b630487d665998c885a7302c62cc321deaed0c2acb0fc68dbad90d8ae"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
