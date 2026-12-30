@@ -20,7 +20,9 @@ Browse live channels, search by title, set up your own shelves or pick a game fr
 
 [Versioned 3.0.4 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v3.0.4/sheepbox-tv-vod-3.0.4-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v3.0.4/sheepbox-tv-vod-3.0.4-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
 
-**Android 3.0.4 (build 303)** updates program listings in the background while you browse Live TV. Select **Guide status** beside the channel count to see how each source is doing. Press **Back** to return to the guide. [SheepBox Web](https://watch.sheepbox.tv/watch/) remains on 3.0.0.
+**Android 3.0.4 (build 303)** updates program listings in the background while you browse Live TV. Select **Guide status** beside the channel count to see how each source is doing. Press **Back** to return to the guide.
+
+**[SheepBox Web 3.0.4](https://watch.sheepbox.tv/watch/)** also updates listings in the background. Open **Live TV → Program guide → Guide status** to check individual sources or refresh the guide. Select **Guide status** again to close the panel.
 
 Requires Android 6.0 or later. Install updates over the existing app to retain settings, favorites and history.
 
