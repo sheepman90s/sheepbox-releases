@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-29T16:06:58.610Z",
+  "generatedAt": "2026-12-30T15:35:21.135Z",
   "sources": {
     "nasaplus": {
       "complete": true,
-      "generatedAt": "2026-12-29T16:01:20.065Z",
+      "generatedAt": "2026-12-30T15:28:48.603Z",
       "titles": 609,
       "series": 58,
       "publisherRows": 609,
@@ -34,7 +34,7 @@
       "country": "us",
       "stationDirectoryComplete": true,
       "stations": 278,
-      "live": 200,
+      "live": 210,
       "latestNewscasts": 267,
       "latestStationsChecked": 278,
       "latestDirectoryComplete": true,
@@ -43,7 +43,7 @@
       "failedStationIds": [],
       "selection": "Complete advertised live directory plus fresh-resolving latest-newscast cards only where a current supported guest offer was confirmed. No expiring clip or playback URL is persisted.",
       "complete": true,
-      "generatedAt": "2026-12-29T16:01:37.615Z"
+      "generatedAt": "2026-12-30T15:29:30.325Z"
     },
     "xumo": {
       "source": "Xumo current public website regional live directory",
@@ -52,7 +52,7 @@
       "live": 464,
       "onDemandIncluded": false,
       "advertising": "Fresh publisher SSAI offers and full ad query parameters retained; no client VMAP or tracking URL is supplied by the current live offer.",
-      "generatedAt": "2026-12-29T16:01:37.945Z"
+      "generatedAt": "2026-12-30T15:29:30.499Z"
     },
     "cw": {
       "source": "The CW current public web live directory",
@@ -64,7 +64,7 @@
       "country": "us",
       "countrySource": "The CW US web-service lineup; no per-channel international rights or country override is asserted.",
       "advertising": "Fresh publisher fast_params and all offered SSAI stream queries retained. Preplay, client preroll, subscriber and protected modes are excluded.",
-      "generatedAt": "2026-12-29T16:01:38.064Z"
+      "generatedAt": "2026-12-30T15:29:31.748Z"
     },
     "yupptv": {
       "source": "YuppTV current public free guest guide",
@@ -177,7 +177,7 @@
       "allPlaybackOffersChecked": false,
       "countrySource": "No catalogue country is supplied; real publisher guest offers determine current availability without country overrides.",
       "advertising": "Fresh original public VMAP URL and all returned breaks are passed to Google IMA. Only current CPM main-feature HLS offers are accepted.",
-      "generatedAt": "2026-12-29T16:01:32.785Z",
+      "generatedAt": "2026-12-30T15:29:05.510Z",
       "seriesDirectoryComplete": true,
       "providerWideComplete": true,
       "seriesDirectoryRows": 199,
