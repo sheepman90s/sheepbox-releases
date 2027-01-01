@@ -1,6 +1,6 @@
 # Supported providers
 
-These are selected sources in [SheepBox for Android TV 3.0.4](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v3.0.4) and [SheepBox Web 3.0.4](https://watch.sheepbox.tv/watch/).
+These are selected sources in [SheepBox for Android TV 3.0.5](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v3.0.5) and [SheepBox Web 3.0.5](https://watch.sheepbox.tv/watch/).
 
 Availability depends on region, device and the publisher's current free offer. A supported provider does not guarantee every channel, title or playback feature.
 
@@ -50,6 +50,9 @@ Availability depends on region, device and the publisher's current free offer. A
 | Mainframe Studios | — | Studio videos and extras |
 | Power Rangers Official | — | Selected episodes |
 | PWHL | — | Condensed hockey replays |
+| Red Green TV | YouTube Live when broadcasting | 927 titles |
+| Real Stories | YouTube Live when broadcasting | 1,386 titles |
+| DUST | — | 1,261 titles |
 | Movie Central | — | Films on the official YouTube channel |
 | Philo Free | Free channels | Free movies & shows; native playback |
 | FreeTV | Guest regional channels and guide | Free movies & shows; native playback |
@@ -88,6 +91,7 @@ The Retro Video Store lists 660 movies and series. Playback depends on the avail
 
 | Provider | Web coverage and playback |
 |---|---|
+| Red Green TV, Real Stories and DUST | 3,574 On Demand titles across the three channels. Red Green TV and Real Stories also appear in YouTube Live when available. |
 | Philo Free | Complete audited free VOD snapshot: 2,202 movies, 897 shows and 11,680 episodes, plus 159 free live channels. Opens official Philo players. Current replays, free access and region can change. |
 | BYUtv | Complete audited free US/English snapshot: 145 standalone entries and 150 shows; 8,581 playable videos including episodes/extras. Opens BYUtv's official player. Live, gated and future-only offers are excluded. |
 | Roku | 3,308 free movies and 2,953 parent-free show cards from the supported browse graph; not a verified whole-service total. Supported titles play inside SheepBox. Some use the Roku player. |

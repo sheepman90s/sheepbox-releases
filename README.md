@@ -16,13 +16,15 @@ Browse live channels, search by title, set up your own shelves or pick a game fr
 
 | Version | Download | Details |
 |---|---|---|
-| **3.0.4 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v3.0.4) |
+| **3.0.5 stable** | [Sheepbox-latest.apk](https://github.com/sheepman90s/sheepbox-releases/releases/latest/download/Sheepbox-latest.apk) | Recommended for regular use. [Release notes](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v3.0.5) |
 
-[Versioned 3.0.4 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v3.0.4/sheepbox-tv-vod-3.0.4-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v3.0.4/sheepbox-tv-vod-3.0.4-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
+[Versioned 3.0.5 APK](https://github.com/sheepman90s/sheepbox-releases/releases/download/v3.0.5/sheepbox-tv-vod-3.0.5-release.apk) / [SHA256](https://github.com/sheepman90s/sheepbox-releases/releases/download/v3.0.5/sheepbox-tv-vod-3.0.5-release.apk.sha256) / [Previous releases](https://github.com/sheepman90s/sheepbox-releases/releases).
 
-**Android 3.0.4 (build 303)** updates program listings in the background while you browse Live TV. Select **Guide status** beside the channel count to see how each source is doing. Press **Back** to return to the guide.
+**Android TV 3.0.5 (build 304)** and **[SheepBox Web 3.0.5](https://watch.sheepbox.tv/watch/)** add 3,574 On Demand titles from Red Green TV, Real Stories and DUST. When broadcasting in your region, Red Green TV and Real Stories also appear under **Live TV → YouTube Live**.
 
-**[SheepBox Web 3.0.4](https://watch.sheepbox.tv/watch/)** also updates listings in the background. Open **Live TV → Program guide → Guide status** to check individual sources or refresh the guide. Select **Guide status** again to close the panel.
+In the Retro Video Store, VixSrc may ask you to verify before playback. On TV, press Left or Right to highlight the checkbox and press OK. On the web, choose **Show player** and select the checkbox if it appears. This enables clicks for up to 30 seconds. VixSrc may open an ad tab.
+
+Live TV still updates listings in the background. Open **Guide status** to check progress.
 
 Requires Android 6.0 or later. Install updates over the existing app to retain settings, favorites and history.
 
@@ -130,7 +132,7 @@ Requires Android 6.0 or later. Install updates over the existing app to retain s
 3. Open the APK and follow Android's installation prompts.
 4. Start SheepBox. On Demand catalogues load when first opened and use saved metadata caches on later visits.
 
-For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 3.0.4 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
+For updates, open **Settings > App updates**, then select **Check for updates now**. The standard update channel offers 3.0.5 stable. Downloads are checked for the expected package, a newer version and the established signing key before Android's installer opens.
 
 Signing certificate SHA-256: `a8ee97fd44e560a1b2921ce87e73a9e76b22a336de1bfc0f5723d846b693acff`
 

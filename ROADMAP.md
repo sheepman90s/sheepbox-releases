@@ -1,6 +1,6 @@
 # SheepBox roadmap
 
-[SheepBox 3.0.4](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v3.0.4) is available for Android TV, Google TV and [the web](https://watch.sheepbox.tv/watch/). Live TV updates listings in the background. Open **Guide status** to check progress. [Earlier versions](https://github.com/sheepman90s/sheepbox-releases/releases)
+[SheepBox 3.0.5](https://github.com/sheepman90s/sheepbox-releases/releases/tag/v3.0.5) is available for Android TV, Google TV and [the web](https://watch.sheepbox.tv/watch/). Browse Red Green TV, Real Stories and DUST in On Demand. The Retro Video Store now lets viewers complete VixSrc verification inside the player. [Earlier versions](https://github.com/sheepman90s/sheepbox-releases/releases)
 
 ## Current focus
 
